@@ -1,7 +1,7 @@
 # LAB PSU — 3 Kanallı Ayarlı Laboratuvar Güç Kaynağı
 
 ESP32-S3 (N16R8) tabanlı, 3 kanallı, ~200 W, 3D baskı kasalı laboratuvar güç kaynağı.
-İsmet · IKCU AsisLab · şema Rev G (07.12.2026)
+İsmet Akalın · şema Rev G (07.12.2026)
 
 | Kanal | Modül | Aralık | Akım sınırı |
 |---|---|---|---|
