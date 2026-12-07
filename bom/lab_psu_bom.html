@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Kanallı Lab Güç Kaynağı – BOM (satın alma linkli)</title>
+<style>
+:root{--bg:#F7F8FA;--card:#fff;--line:#E3E6EB;--text:#1F2328;--muted:#5B6472;--accent:#1D4ED8;--ok:#127A3B;--okbg:#E7F6EC;--warn:#9A5B00;--warnbg:#FFF4E0;--opt:#6B4FA0;--optbg:#F1ECFA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:24px 28px 8px}
+h1{margin:0 0 4px;font-size:22px}
+.sub{color:var(--muted);font-size:13px}
+.stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:12px 28px 0}
+.store{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.store h3{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}
+.store .big{font-size:22px;font-weight:700}
+.store .s{font-size:12.5px;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.free{color:var(--ok);font-weight:600}.nofree{color:var(--warn);font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 28px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.stat b{font-size:16px}
+.prog{width:180px;height:10px;background:#E3E6EB;border-radius:5px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);width:0}
+.spacer{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:7px 11px;font:inherit;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--text);color:#fff}
+input[type=search]{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;min-width:170px}
+.btn{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:8px;font:inherit;cursor:pointer}
+.btn:hover{border-color:#B8BEC8}
+main{padding:12px 28px 24px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+section h2{margin:0;padding:12px 16px;font-size:15px;background:#FBFBFC;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+section h2 small{font-weight:500;color:var(--muted)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1180px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;background:#fff;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.have td{background:var(--okbg)}
+tr.have .name{text-decoration:line-through;color:var(--muted)}
+tr.ordered:not(.have) td{background:var(--warnbg)}
+td.c{text-align:center;width:50px}
+td.q{text-align:center;font-weight:700;width:50px}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:20px;height:20px;cursor:pointer;accent-color:var(--ok)}
+.ord input{accent-color:var(--warn)}
+.name{font-weight:600}
+.val{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:1px}
+.tag.opt{background:var(--optbg);color:var(--opt)}
+.tag.own{background:#E8EEFC;color:var(--accent)}
+.tag.chg{background:#FDECEC;color:#B42318}
+.st{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.st.D{background:#FFF1E6;color:#A34A00}.st.R{background:#E8F1FD;color:#1F4FA8}.st.C{background:#EDF7EE;color:#1E6B2A}.st.E{background:#E7F6EC;color:#127A3B}.st.N{background:#EEF0F3;color:#5B6472}.st.B{background:#FDECEC;color:#A12626}.st.V{background:#F1EAFB;color:#5A2F96}.vcmp{display:block;margin-top:3px;font-size:11.5px;color:#5A2F96}
+.plink{color:var(--accent);text-decoration:none}.plink:hover{text-decoration:underline}
+.stock{color:var(--ok);font-size:12px;font-weight:600;white-space:nowrap}
+.stock.low{color:#B42318}
+.note{color:var(--muted);font-size:12.5px}
+.box{margin:14px 0;padding:12px 16px;border:1px solid #F0C27A;background:var(--warnbg);border-radius:10px;font-size:13px}
+.box.blue{border-color:#B7C8F5;background:#EEF3FD}
+.box ul{margin:6px 0 0;padding-left:18px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:10px 28px 0}
+@media print{.bar .seg,.bar input,.bar .btn,.bar label{display:none}.bar{position:static}section{break-inside:avoid-page}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<h1>3 Kanallı Lab Güç Kaynağı – Malzeme Listesi (satın alma linkli)</h1>
+<div class="sub">Adet ve fiyatlar <b>3 Aralık 2026</b> sepetlerinden (Direnc.net, Robotistan, Voltaj.net) alındı; fiyatlar KDV dahil. Sipariş öncesi sepette son durumu kontrol et.</div>
+</header>
+
+<div class="stores" id="stores"></div>
+
+<div class="bar">
+<div class="stats">
+<span class="stat">Kalem: <b id="sTotal">0</b></span>
+<span class="stat" style="color:var(--ok)">Var: <b id="sHave">0</b></span>
+<span class="stat" style="color:var(--warn)">Sipariş: <b id="sOrd">0</b></span>
+<span class="stat" style="color:#B42318">Eksik: <b id="sMiss">0</b></span>
+<span class="stat">Kalan tutar: <b id="sLeft">0</b></span>
+</div>
+<div class="prog" title="Hazır olan kalemler"><i id="prog"></i></div>
+<div class="spacer"></div>
+<div class="seg" role="group" aria-label="Mağaza filtresi">
+<button type="button" data-s="all" class="on">Tüm mağazalar</button>
+<button type="button" data-s="D">Direnc.net</button>
+<button type="button" data-s="R">Robotistan</button>
+<button type="button" data-s="C">Robocombo</button>
+<button type="button" data-s="V">Voltaj.net</button>
+</div>
+<div class="seg" role="group" aria-label="Durum filtresi">
+<button type="button" data-f="all" class="on">Tümü</button>
+<button type="button" data-f="miss">Eksikler</button>
+<button type="button" data-f="req">Sadece zorunlu</button>
+</div>
+<input type="search" id="q" placeholder="Ara…" aria-label="Ara">
+<button type="button" class="btn" id="csv">Eksikleri CSV indir</button>
+<button type="button" class="btn" id="save">Durumu kaydet</button>
+<label class="btn" for="load">Durumu yükle</label>
+<input type="file" id="load" accept=".json" style="display:none">
+<button type="button" class="btn" onclick="window.print()">Yazdır</button>
+</div>
+<div class="legend">
+<span><span class="st D">D</span> Direnc.net</span>
+<span><span class="st R">R</span> Robotistan</span>
+<span><span class="st C">C</span> Robocombo</span>
+<span><span class="st B">B</span> Robo90</span>
+<span><span class="st V">V</span> Voltaj.net</span>
+<span><span class="tag chg" style="margin:0">değişti</span> önceki BOM'dan farklı / yeni kalem</span>
+<span><span class="tag own" style="margin:0">listende vardı</span></span>
+<span><span class="tag opt" style="margin:0">opsiyonel</span> toplama dahil değil</span>
+</div>
+
+<main id="main"></main>
+
+<div style="padding:0 28px 40px">
+<div class="box"><b>Sepetlere göre son durum (03.12.2026)</b>
+<ul>
+<li><b>Adetler sepetlerdeki gerçek adetlere çekildi</b> (yedekler dahil). Üç sepet de ücretsiz kargo sınırının üstünde: Direnc.net 1.614,48 TL · Robotistan 1.596,49 TL · Voltaj.net 2.317,02 TL (≈ 587 TL'si bu projeye ait olmayan kalemler).</li>
+<li><b>Yeni kalemler:</b> CH1 için <b>12 AWG</b> silikon kablo (2×16 AWG paralel yerine), sap pivotu için <b>M5 pul</b>, arka panel programlama portu için <b>USB-C panel uzatma kablosu</b> (kasada kesim açıldı).</li>
+<li><b>IRF540 (N'siz):</b> 77 mΩ, 3 A'de ≈ 0,7 W. <b>TO-220 soğutucu (9,69 TL) sepette yok</b> — Voltaj.net siparişine ekle.</li>
+<li><b>AC giriş sigortası (yeni):</b> SMPS datasheet'ine göre (Mervesan MT-200-24) kalkış akımı 60 A. Direnc'teki 5 A cam sigorta hızlı tip, açılışta atabilir → IEC sokete <b>T3A 5×20 gecikmeli seramik</b> (Voltaj.net, 9,69 TL × 2) tak. 5 A cam sigortalar CH2/CH3 için kalıyor.</li>
+<li>"Var" işaretlerin <code>lab_psu_bom_durum.json</code> ile korunuyor; yeni kalemler "Sipariş" olarak işaretli.</li>
+</ul></div>
+<div class="box"><b>CH3 24–55 V / 3 A güncellemesi (Rev F)</b>
+<ul>
+<li><b>Neden parça değişti:</b> INA226 (36 V), INA139 (40 V) ve HJR-3FF kontağı (28 VDC) 55 V'a dayanmıyor. Türkiye mağazalarında 60 V'luk yüksek taraf ölçüm entegresi (INA169/INA228/INA240/INA282) stokta yok.</li>
+<li><b>Çözüm, alt taraf ölçüm:</b> RS3 ve çıkış anahtarı CH3'ün <b>eksi hattına</b> taşındı. U7 INA226 shunt'ı GND tarafında ölçer, VBUS'u R34/R35 100k bölücüyle okur. CC için INA139 yerine <b>U22A LM358 ×48</b> (0,96 V/A, CH2 ile aynı ölçek).</li>
+<li><b>Çıkış anahtarı:</b> K3 rölesi yerine <b>Q11 IRF540 (100 V)</b>. Kapısını <b>U23 PC817</b> sürer. LED'i eski K3 bobini gibi RLY_GND üzerinden döner, yani acil stop yine donanımdan keser.</li>
+<li><b>Koruma:</b> TVS3 1.5KE68A (Vrwm 58 V), F3 5 A. LM358 3 adet, HJR-3FF 2 adet, P6KE39CA 1 adet oldu.</li>
+<li><b>Kasa (Rev F):</b> USB braketi kaldırıldı; USB-PD soketi ekranın altındaki kesime geçer, ekran 8 mm yukarı alındı. CH3 boost ön sağa, röle + Q11 kartı ön sola taşındı. İnsert 18 adet.</li>
+<li><b>Dikkat:</b> J3−'yi başka bir kanalın eksisine bağlama. Bağlarsan akım RS3 ve Q11'i atlar; hem ölçüm hem çıkış anahtarı devre dışı kalır.</li>
+</ul></div>
+<div class="box"><b>Bu sürümde (02.12.2026, Voltaj.net) değişenler</b>
+<ul>
+<li><b>CH3 modülü:</b> XL6009 yerine <b>400 W 15 A 10–60 V boost</b> (Voltaj.net). Rev E'de aralık 24–33 V / 1,5 A kalmıştı; Rev F'de 24–55 V / 3 A'e çıkarıldı (yukarıdaki kutu). Modül yalnız V potlu. Pot + Rinj yöntemi aynen çalışır, yalnız FB'deki <b>Vref ölçülmeli</b> (UC3843 tipinde 2,5 V; XL6009'da 1,25 V idi).</li>
+<li><b>USB:</b> LM2596S çift USB + QC3.0 modülleri çıkarıldı, yerine tek parça <b>PD3.0 Type-C + 2× USB-A şarj soketi</b> (12–24 V giriş, 18 W). +24 V barasından <b>F4 2 A</b> sigortayla beslenir; 2 A sigorta ve yuva adedi birer arttı.</li>
+<li><b>Voltaj.net'e taşınanlar</b> (daha ucuz ve stokta): ESP32-S3-DevKitC-1 (orijinal, 642,60 → 577,38), CH2 LM2577+LM2596 (279,88 → 240,67), MCP4725 ×3 (111,69 → 93,87), M3×6 / M3×8 vida ve M3 somun 10'lu paketleri. Voltaj.net sepeti 1900 TL'yi geçiyor → kargo ücretsiz.</li>
+<li><b>Bilerek taşınmayanlar:</b> Nextion (Voltaj'da stokta yok), INA226 (Voltaj 238,46 vs 122,60), 24 V SMPS (yalnız Mean Well XLG 2307,50), CH1 modülü (Voltaj'daki CC'li muadil 685,57; 321,22 olan CC'siz), toggle (Voltaj'daki IC-152 gerçek ON-OFF ama 6 A, CH1 girişindeki 8,3 A'e yetmez), IEC soket ve enkoder başlığı (birkaç TL fark, ölçü/mil uyumu doğrulanmadı). Her satırın notunda mor renkle Voltaj.net fiyatı var.</li>
+</ul></div>
+<div class="box blue"><b>Kargo planı</b>
+<ul>
+<li>Üç sepet de ücretsiz kargo sınırının üstünde (Direnc.net / Robotistan 1500 TL, Voltaj.net 1900 TL).</li>
+<li><b>Tek istisna CH1 modülü:</b> 300 W 20 A modül Direnc.net ve Robotistan'da stokta yok, sadece Robocombo'da var (ücretsiz kargo 2000 TL üstü, bu yüzden kargo ücreti ödenecek). Üçüncü mağazadan kaçınmak istersen Robotistan'daki <a class="plink" href="https://www.robotistan.com/dcdc-860v-15a-ayarlanabilir-voltaj-dusurucu" target="_blank" rel="noopener">DC-DC 8-60V 15A modül</a> (632,04 TL, stokta) olur, ama CH1 15 A ile sınırlanır.</li>
+<li>Direnc.net'te "Stokta" yazan ama adedi gösterilmeyen ürünler tedarik stokundan gelir ve sepete eklenebiliyor. Kargolama 1–2 gün uzayabilir.</li>
+</ul></div>
+</div>
+
+<script>
+const SHIP={D:{n:'Direnc.net',free:1500,c:'#E07A1F'},R:{n:'Robotistan',free:1500,c:'#2F6FD6'},C:{n:'Robocombo',free:2000,c:'#2E8B3E'},B:{n:'Robo90',free:1500,c:'#C0392B'},V:{n:'Voltaj.net',free:1900,c:'#6B3FA0'}};
+const DN='https://www.direnc.net',RB='https://www.robotistan.com',VN='https://www.voltaj.net';
+// [kategori, parça, tasarım değeri, mağaza, ürün adı, url, birim fiyat, adet, stok, not, opsiyonel, listende, değişti]
+const D=[
+["1 · Ana modüller", "Mikrodenetleyici", "ESP32-S3 N16R8 (DevKitC-1)", "V", "ESP32-S3-DevKitC-1 N16R8 WiFi ve Bluetooth Geliştirme Kartı", VN+"/esp32-s3-devkitc-1-n16r8-wifi-ve-bluetooth-gelistirme-karti-pmu4619", 577.38, 1, "Stokta · 20", "Direnc'teki 642,60 TL'lik muadil yerine orijinal DevKitC-1 pin dizilimi, 65 TL ucuz.", 0, 1, 1, "Robotistan/Direnc karşılaştırması nota yazıldı"],
+["1 · Ana modüller", "Dokunmatik ekran", "Nextion NX4832K035", "R", "NX4832K035 – 3.5\" Nextion HMI Dokunmatik Ekran", RB+"/35-inch-nextion-hmi-dokunmatik-tft-lcd-ekran-8-port-gpio-32mb-dahili-hafiza", 2641.54, 1, "Stokta", "Direnc.net'te 2678,54 TL; Robotistan'dan almak kargoyu da bedava yapıyor.", 0, 0, 0, "voltaj.net: 3080,58 · stokta yok"],
+["1 · Ana modüller", "Ana güç kaynağı", "24 V ~200 W SMPS", "D", "24V 8.3A Metal Kasa Switch Mod Adaptör – MS-200-24", DN+"/24v-8a-metal-switch-mod-adaptor", 1180.92, 1, "Stokta", "8.4 A yerine 8.3 A (200 W).", 0, 1, 1, "voltaj.net: yalnız Mean Well XLG-200-24-A 2307,50 TL"],
+["1 · Ana modüller", "CH1 güç modülü", "300 W 20 A buck (CV/CC)", "C", "300W 20A DC/DC Ayarlanabilir Voltaj Düşürücü Modül", "https://www.robocombo.com/300w-20a-dcdc-ayarlanabilir-voltaj-dusurucu-modul-2987", 337.0, 1, "Stokta · 76", "Direnc ve Robotistan'da yok. Kendi CC potu var.", 0, 1, 0, "voltaj.net: CC potlu muadili 685,57; 321,22 olan CV-only (CC yok, uygun değil)"],
+["1 · Ana modüller", "CH2 güç modülü", "LM2577 + LM2596 buck-boost", "V", "DC-DC Ayarlı Voltaj Yükseltici-Düşürücü Kartı (LM2577 + LM2596)", VN+"/dc-dc-ayarli-voltaj-yukseltici-dusurucu-karti-lm2577-lm2596-pmu57011", 240.67, 1, "Stokta · 10", "Robotistan'daki aynı kart 279,88 TL.", 0, 1, 1, "Robotistan/Direnc karşılaştırması nota yazıldı"],
+["1 · Ana modüller", "CH3 güç modülü", "400 W 15 A boost, giriş 10–60 V", "V", "400W 15A 10-60V DC-DC Step-Up Voltaj Yükseltici Boost Modülü", VN+"/400w-15a-10-60v-dc-dc-step-up-voltaj-yukseltici-boost-modulu-pmu1103", 240.67, 1, "Stokta · 14", "XL6009 yerine (senin seçimin). CH3 artık 24–55 V / 3 A (165 W; 24 V girişten ≈ 7,5 A çeker). Yalnız V potu var; CC alt taraf shunt + U22A LM358 ile. FB'deki Vref'i ölç (UC3843 tipinde 2,5 V), Rinj'i Sayfa 6 formuyla bul. 77×48×20 mm, 4×Ø3,2 delik.", 0, 0, 1, "Robotistan/Direnc karşılaştırması nota yazıldı"],
+["1 · Ana modüller", "USB şarj soketi", "PD3.0 Type-C + 5 V 2,1 A + 5 V 1 A, giriş 12–24 V", "V", "12-24V PD3,0 Type-C + 5V 1A USB + 5V 2,1A USB Şarj Soketi", VN+"/12-24v-pd30-type-c-5v-1a-usb-5v-21a-usb-sarj-soketi", 767.56, 1, "Stokta · 20", "LM2596S çift USB + QC3.0 modüllerinin ikisinin yerine (senin seçimin). +24 V barasından F4 2 A sigortayla beslenir (18 W ≈ 0,75 A). Ön panele geçer, 91×43×23 mm.", 0, 0, 1, "Robotistan/Direnc karşılaştırması nota yazıldı"],
+["1 · Ana modüller", "Programlama portu (arka panel)", "USB-C 2.0 erkek–dişi panel uzatma, 30 cm", "V", "USB Type-C 2,0 Erkek-Dişi Panel Montaj Uzatma Kablosu - 30cm", VN+"/usb-type-c-20-erkek-disi-panel-montaj-uzatma-kablosu-30cm", 149.04, 1, "Stokta · 20", "ESP32-S3'ün USB portunu arka panele taşır: kasayı açmadan firmware yükleme / log. 2× M3×8 + somun ile arka panel kesimine.", 0, 0, 1, ""],
+["2 · Ölçüm", "Akım/gerilim ölçümü", "INA226 modül", "R", "INA226 I2C Akım Sensörü", RB+"/ina226-i2c-akim-sensoru", 122.655, 4, "Stokta", "Direnc.net'te tükendi. Üstteki R100 shunt'ı sök.", 0, 0, 0, "voltaj.net: 238,46 (CJMCU-226)"],
+["2 · Ölçüm", "Shunt – CH2, CH3", "20 mΩ 2512", "D", "20mR 2512 Şönt Direnç (Isabellenhütte)", DN+"/20mr-2512-sont-direnc", 69.13, 3, "Stokta", "CH2 üst tarafta, CH3 EKSİ hatta (3 A = 60 mV, INA226 sınırı 81,9 mV). Sepette: +1 yedek.", 0, 0, 1, "voltaj.net: 20 mΩ 2512 yok"],
+["2 · Ölçüm", "Shunt – CH1 (×3 paralel) + giriş (×2 paralel)", "5 mΩ, 9.5 A", "D", "5mR Type-C Şönt Direnç – 9.5A", DN+"/5mr-type-c-sont-direnc-9", 6.12, 6, "Stokta", "3 tanesi paralel → CH1 ≈1.67 mΩ; 2 tanesi paralel → giriş 2.5 mΩ (≈15 A, CAL 2048). Sepette: +1 yedek.", 0, 0, 1, "voltaj.net: 5 mΩ yok (1,5/2,5/5,5 mΩ şönt 44–115)"],
+["2 · Ölçüm", "INA226 VBUS koruması – CH3", "Zener 39 V", "D", "39V 1/2W Zener Diyot", DN+"/39v-12w-zener-diyot", 1.04, 10, "Stokta · 304", "U7 VBUS: CH3 çıkışı R34/R35 100k bölücüyle ½'ye iner (55 V → ≈ 26 V), 39 V zener kısa süreli aşımlara karşı kıskaç. Bölücü oranı kalibrasyonda düzelir. 1 yedek. Sepette: adet indirimi; +8 yedek.", 0, 0, 1, "voltaj.net: 1,27 TL"],
+["2 · Ölçüm", "Ortam sıcaklık/nem", "AHT10", "D", "AHT10 Dijital Sıcaklık ve Nem Sensörü", DN+"/aht10-dijital-sicaklik-ve-nem-sensoru1", 73.44, 1, "Stokta · 142", "", 0, 1, 0, "voltaj.net: 226,15 TL"],
+["2 · Ölçüm", "NTC termistör", "10 kΩ kablolu", "D", "10K 7mm NTC Kablolu Termistör", DN+"/10k-7mm-ntc-kablolu-termistor", 43.61, 2, "Stokta", "Soğutucuya yapıştır / sık.", 0, 0, 0, "voltaj.net: kablolu 48,41 TL"],
+["3 · Kontrol (V-SET / CC)", "DAC", "12-bit I2C DAC", "V", "MCP4725 I2C Haberleşmeli DAC Breakout Modülü", VN+"/mcp4725-i2c-haberlesmeli-dac-breakout-modulu-pmu4601", 93.87, 4, "Stokta · 18", "MCP4728 yerine. 2'si I2C0 (0x60/0x61), 1'i I2C1. Direnc'te 111,69 TL. A0 lehim köprüsünü kontrol et. Sepette: +1 yedek.", 0, 0, 1, "Robotistan/Direnc karşılaştırması nota yazıldı"],
+["3 · Kontrol (V-SET / CC)", "Akım ölçüm yükselteci", "High-side, ≤40 V", "D", "INA139NA SMD Akım Ölçüm Yükselteci SOT-23", DN+"/ina139na-smd-enstrumantasyon-yukselteci-entegresi-sot23", 70.62, 2, "Stokta", "INA240 yerine. Yalnız CH2 (CH3 55 V'ta INA139 sınırını aşar → alt taraf yükselteci). 2. adet yedek. SOT-23 elle lehim.", 0, 0, 1, "voltaj.net: 178,85 TL"],
+["3 · Kontrol (V-SET / CC)", "Op-amp", "Çift op-amp, DIP-8", "D", "LM358P OpAmp Entegresi DIP-8", DN+"/lm358-single-supply-dual-operational-amplifiers", 4.04, 4, "Stokta · 1833", "U20 (CH2+CH3 CC döngüsü), U22 (CH3 alt taraf shunt yükselteci ×48), 1 yedek. Sepette: +1 yedek (toplam 2).", 0, 0, 1, "voltaj.net: 5,22 TL"],
+["3 · Kontrol (V-SET / CC)", "IC soketi", "8 pin DIP", "D", "8 Pin Entegre Soketi", DN+"/8-li-entegre-soketi-x", 1.22, 5, "Stokta · 315", "", 0, 0, 0, "voltaj.net: 2,79 TL"],
+["3 · Kontrol (V-SET / CC)", "Sinyal diyodu", "1N4148", "D", "1N4148 Diyot – MIC", DN+"/1n4148-diyot-mic", 0.475, 10, "Stokta · 4111", "CC çıkışı → FB. Sepette: adet indirimi; +4 yedek.", 0, 0, 0, "voltaj.net: 0,97 TL"],
+["3 · Kontrol (V-SET / CC)", "PWM filtre kondansatörü", "1 µF polyester", "D", "1uF 63V Polyester Kondansatör", DN+"/1uf-63v-polyster-1", 11.02, 5, "Stokta", "C41/C42 × 2 kanal. Polyester: kaçak akım yok, ISET doğruluğu korunur. Sepette: +1 yedek.", 0, 0, 1, "voltaj.net: 1 µF 450 V polyester 13,42 TL"],
+["3 · Kontrol (V-SET / CC)", "Çok turlu trimpot", "10 kΩ 3296W", "R", "10K Çok Turlu Trimpot (Dik) – 3296W-1-103", RB+"/10k-cok-turlu-trimpot-dik-3296w-1-103", 16.23, 4, "Stokta", "Direnc.net'te 3296 10K yok. Sepette: +1 yedek.", 0, 0, 0, "voltaj.net: 3296W yok"],
+["4 · Çıkış anahtarlama", "CH1 rölesi", "30 A, 24 V bobin", "D", "JQX-15F-T90-1H-24VDC 24V 30A Röle", DN+"/jqx-15f-t90-1h-24vdc-24v-30a-5-pin-role", 66.83, 1, "Son 3 adet", "Son 3 adet. Bobin 24 V'tan, Q1 BC337-40 + 1N5819 ile sürülür.", 0, 0, 1, "voltaj.net: 24 V stokta yok"],
+["4 · Çıkış anahtarlama", "CH2 çıkış rölesi", "5 V bobin, 10 A", "D", "5V Minyon Spot Röle Tianbo HJR-3FF-S-Z (5V 10A)", DN+"/5v-minyon-spot-role-tianbo--5v-10a", 28.27, 2, "Stokta", "K2 + 1 yedek. Kontak 28 VDC'lik olduğu için CH3'te (55 V) kullanılmıyor; orada Q11 MOSFET anahtar var.", 0, 0, 1, "voltaj.net: HJR-3FF muadili yok"],
+["4 · Çıkış anahtarlama", "Röle / buzzer / fan sürücü", "NPN transistör TO-92", "D", "BC337-40TA NPN Transistör TO-92 (800 mA 45 V)", DN+"/bc337-40ta-transistor-npn-tht-to92", 2.969, 10, "Stokta · 15350", "IRLML6344 (SOT-23) yerine: delikli plakete doğrudan takılır. Taban 1 kΩ, taban–emetör 10 kΩ. 1 yedek. Sepette: adet indirimi; +5 yedek.", 0, 0, 1, "voltaj.net: 1,14 TL"],
+["4 · Çıkış anahtarlama", "CH3 çıkış anahtarı", "N-MOSFET 100 V, TO-220 (IRF540, N'siz)", "V", "IRF540 - 28A 100V Mosfet - TO-220", VN+"/irf540-28a-100v-mosfet-to-220-mosfet-pmu240", 29.7, 4, "Stokta · 20", "Q11, CH3 eksi hattında. Sepetteki ürün IRF540 (N'siz): Rds(on) 77 mΩ → 3 A'de ≈ 0,7 W; aşağıdaki TO-220 soğutucuyla takılması önerilir. 4 adet: Q11 + 3 yedek.", 0, 0, 1, ""],
+["4 · Çıkış anahtarlama", "Q11 soğutucusu", "TO-220 alüminyum, 15×10×20", "V", "TO220 Alüminyum Soğutucu Heatsink 15x10x20mm", VN+"/to220-aluminyum-sogutucu-heatsink-15x10x20mm", 9.69, 1, "Stokta · 20", "IRF540'ın (77 mΩ) 3 A'deki ≈ 0,7 W'ını atar. Sepette YOK — Voltaj.net siparişine ekle.", 0, 0, 1, ""],
+["4 · Çıkış anahtarlama", "Q11 kapı sürücü", "Optokuplör DIP-4", "V", "PC817 DIP-4 Transistör Çıkışlı Optokuplör Entegresi", VN+"/pc817-dip-4-transistor-cikisli-optokuplor-entegresi-pmu911", 7.21, 3, "Stokta · 20", "U23: LED'i Q3 + RLY_GND (acil stop zinciri) üzerinden sürülür; acil stopta Q11 donanımsal olarak kapanır. 1 yedek. Direnc'te 2,45 TL. Sepette: +1 yedek.", 0, 0, 1, ""],
+["4 · Çıkış anahtarlama", "Flyback + ESP besleme diyodu", "Schottky 1 A 40 V", "D", "1N5819 1A 40V Schottky Diyot", DN+"/1n5819-1a-40v-schottky-rectifier-mic", 1.543, 30, "Stokta", "D4 (ESP 5 V) + D8–D11 (röle bobinleri, fan) + yedek. Sepette: adet indirimi; bol yedek.", 0, 0, 1, "voltaj.net: 1,87–1,99 TL"],
+["5 · Koruma", "TVS – CH1", "Vrwm ≥ 23 V", "D", "P6KE33A Transil Diyot", DN+"/p6ke33a", 6.12, 2, "Stokta · 318", "Vrwm 28.2 V. Sepette: +1 yedek.", 0, 0, 1, "voltaj.net: 20,12 TL"],
+["5 · Koruma", "TVS – CH2", "Vrwm ≥ 30 V", "D", "P6KE39CA 600W TVS Diyot", DN+"/p6ke39ca-do-15-371v-600w-tvs-diyot", 13.77, 2, "Stokta · 293", "Çift yönlü, Vrwm 33.3 V. Sepette: +1 yedek.", 0, 0, 1, "voltaj.net: yok"],
+["5 · Koruma", "TVS – CH3", "Vrwm ≥ 55 V", "V", "1.5KE68A Transil Diyot", VN+"/1-5ke68a-transil-diyot-pmu66507", 13.29, 2, "Stokta · 20", "1500 W, Vrwm 58,1 V. P6KE68A hiçbir mağazada yok. Direnc ve Robotistan'da 62–68 V TVS yok. Sepette: +1 yedek.", 0, 0, 1, ""],
+["5 · Koruma", "CH1 sigortası", "20 A", "R", "Resetlenebilir Devre Kesici 20A 32VDC", RB+"/resetlenebilir-devre-kesici-20a-guc-sigortasi", 24.78, 2, "Stokta", "Bıçak sigorta yerine; arka panele taşındı. Sepette: +1 yedek.", 0, 0, 1, "voltaj.net: HT-01-A 20 A 33,54 TL"],
+["5 · Koruma", "Ana kesme anahtarı (kanal başına)", "Ağır hizmet toggle, modül girişine seri", "R", "Ağır Hizmet Toggle Anahtar 3P SPDT ON-ON", RB+"/agir-hizmet-toggle-anahtar-3p-spdt-onon", 35.91, 3, "Stokta", "KN3C-101 ON-OFF tükendi; aynı gövde (Ø12 delik). Orta uç + bir uç kullanılır → ON-OFF. CH1 girişinde ~8.3 A.", 0, 0, 1, "voltaj.net: IC-152 ON-OFF 46,94 ama 6 A — CH1 girişindeki 8,3 A'e yetmez"],
+["5 · Koruma", "Cam sigorta 5 A", "CH2, CH3 (F3), yedek", "D", "5A 5x20mm Cam Sigorta", DN+"/5a-ufak-cam-sigorta-20mm", 1.07, 5, "Stokta · 4748", "", 0, 0, 0, "voltaj.net: 2,24 TL"],
+["5 · Koruma", "Cam sigorta 2 A", "USB soketi (F4), yedek", "D", "2A 5x20mm Cam Sigorta", DN+"/2a-ufak-cam-sigorta-20mm", 1.07, 3, "Stokta", "", 0, 0, 0, "voltaj.net: 1,38 TL"],
+["5 · Koruma", "AC giriş sigortası", "T3A 5×20 gecikmeli seramik, 250 V", "V", "3A 5x20mm Gecikmeli Seramik Sigorta", VN+"/3a-5x20mm-gecikmeli-seramik-sigorta-pmu66243", 9.69, 2, "Stokta · 20+", "IEC soketin sigorta yuvasına. SMPS kalkış akımı 60 A (datasheet) → hızlı cam sigorta açılışta atabilir. Giriş akımı ≈1,7 A (176 V’ta ≈2,2 A). 1 takılı + 1 yedek.", 0, 0, 1, "yeni (03.12.2026)"],
+["5 · Koruma", "Cam sigorta 10 A", "DC giriş barası, yedek", "D", "10A 5x20mm Cam Sigorta", DN+"/10a-ufak-cam-sigorta-20mm", 1.07, 3, "Stokta · 84", "", 0, 0, 0, "voltaj.net: 1,38 TL"],
+["5 · Koruma", "Sigorta yuvası", "5×20 kablolu", "D", "5x20 Kablolu Sigorta Yuvası", DN+"/5x20-kablolu-sigorta-yuvasi", 8.27, 5, "Stokta · 9368", "CH2, CH3, DC giriş, USB soketi F4 (AC sigorta sokette). Sepette: +1 yedek.", 0, 0, 1, "voltaj.net: panel tipi CQ-206HU 14,91 TL"],
+["5 · Koruma", "Acil durdurma", "Mantar buton, NC, bas-kilitle / çevir-aç", "D", "Drn958 16mm Acil Stop Bas Çevir Switch (Kafa 33mm)", DN+"/drn858-16mm-acil-stop-dugmesi-kafa-37mm", 183.6, 1, "Stokta", "Basınca kilitli kalır, çevirerek açılır (gerçek acil stop davranışı). Panel deliği Ø16 (kasa güncellendi).", 0, 0, 1, "voltaj.net: Ø22 NP2 372,60 / WD16 279,45 TL"],
+["6 · Güç dağıtımı", "Step-down (fan)", "24 → 12 V", "D", "MP1584EN 3A Mini Voltaj Düşürücü Modülü", DN+"/mp1584en-3a-dc-dc-mini-voltaj-dusurucu-modul", 34.27, 1, "Stokta · 698", "", 0, 0, 0, "voltaj.net: 55,71 TL"],
+["6 · Güç dağıtımı", "Step-down (lojik)", "24 → 5 V, ≈1,2 A yük", "D", "MP1584EN 3A Mini Voltaj Düşürücü Modülü", DN+"/mp1584en-3a-dc-dc-mini-voltaj-dusurucu-modul", 34.27, 1, "Stokta", "04.12: LM2596 yerine (elde yok, sipariş edilmemiş). Fan için olanla birlikte toplam 2 × MP1584. Girişi en fazla 28 V → SMPS'i 26 V'un üstüne çıkarma. Bağlamadan önce çıkışı 5,1 V'a ayarla, trimpotu ojeyle sabitle.", 0, 0, 1, "voltaj.net: 55,71 TL"],
+["6 · Güç dağıtımı", "Elektrolitik kondansatör", "470 µF 35 V", "D", "470uF 35V Kondansatör 10x15mm", DN+"/470uf35v", 4.65, 4, "Stokta", "C1 (+24 V bara), C50 (+5 V), 1 yedek. Sepette: +1 yedek.", 0, 0, 1, "voltaj.net: 3,73 TL"],
+["6 · Güç dağıtımı", "Elektrolitik kondansatör", "100 µF 35 V", "D", "100uF 35V Kondansatör 6x12mm", DN+"/100uf-35v", 1.4, 3, "Stokta", "C52 (+12 V) + yedek. Sepette: +1 yedek.", 0, 0, 1, "voltaj.net: 2,38 TL"],
+["6 · Güç dağıtımı", "Elektrolitik kondansatör", "10 µF 50 V", "D", "10uF 50V Kondansatör 5x11mm", DN+"/10uf50v", 1.05, 10, "Stokta", "Modül girişleri. Sepette: +4 yedek.", 0, 0, 1, "voltaj.net: 1,87 TL"],
+["6 · Güç dağıtımı", "Seramik kondansatör", "100 nF", "D", "100nF 100V Seramik Kondansatör", DN+"/100nf-63v-seramik", 0.99, 30, "Stokta", "Dekuplaj, NTC filtresi, DAC çıkışı, mikrofon. Sepette: +5 yedek.", 0, 0, 1, "voltaj.net: 100 nF seramik yok (polyester 4,48+)"],
+["6 · Güç dağıtımı", "Seramik kondansatör", "10 nF", "D", "10nF 63V Seramik Kondansatör", DN+"/10nf-63v-seramik", 0.47, 10, "Stokta", "Enkoder / buton RC (4), CC integratörü (2), yedek.", 0, 0, 1, "voltaj.net: 10'lu 3,73 TL"],
+["6 · Güç dağıtımı", "Ani akım sınırlayıcı", "NTC 20 Ω, 11 mm", "D", "20R 11mm NTC Termistör", DN+"/20r-11mm-ntc-termistor", 5.06, 2, "Stokta", "SMPS'nin AC girişine seri (RT1). 200 W'ta ~1 A, 11 mm disk yeterli. 1 yedek.", 0, 0, 1, "voltaj.net: 38,75 TL"],
+["6 · Güç dağıtımı", "AC giriş soketi", "IEC C14, sigortalı + anahtarlı", "D", "Power Giriş Sigorta Yuvalı Anahtarlı Pano Tip (250 V 10 A)", DN+"/power-giris-sigortali-anahtarli-pano-tip", 68.74, 1, "Stokta", "Senin seçimin. Anahtar + AC sigorta tek parçada; gövde 47.5×27.1 mm, geçmeli. İçine T3,15A/T3A gecikmeli seramik sigorta tak (cam 5 A hızlı sigorta değil).", 0, 0, 1, "voltaj.net: 55,84 (gövde ölçüsü doğrulanmadı, kasa kesimi 47,5×27,1 mm)"],
+["6 · Güç dağıtımı", "Şebeke kablosu", "IEC C13 uçlu", "D", "Power Kablosu 1.5 Metre", DN+"/power-kablosu--1", 121.18, 1, "Stokta", "Artık kesmeye gerek yok, doğrudan sokete takılır. Evde PC/monitör kablosu varsa alma.", 0, 0, 0, "voltaj.net: 53,31 (fiş tipi belirsiz)"],
+["6 · Güç dağıtımı", "Yıldız toprak noktası", "Bariyer klemens", "D", "6'lı Bariyer Klemens", DN+"/6li-bariyer-klemens", 24.24, 1, "Stokta", "", 0, 0, 0, "voltaj.net: 29,81 TL"],
+["7 · Arayüz", "Döner enkoder", "EC11, butonlu", "R", "Rotary Enkoder – EC11-1B-18T", RB+"/rotary-encoder-ec11-1b-18t", 115.73, 1, "Stokta", "", 0, 0, 0, "voltaj.net: 111,78 TL"],
+["7 · Arayüz", "Enkoder düğmesi", "Döner başlık", "R", "KN-A03 Potansiyometre Başlığı", RB+"/kn-a03-potansiyometre-basligi", 28.92, 1, "Stokta", "", 0, 0, 0, "voltaj.net: 8,80 (mil uyumu doğrulanmadı)"],
+["7 · Arayüz", "OUT butonu", "16 mm anlık, LED'li", "R", "16mm Plastic LED Anlık Basmalı Buton – Yeşil", RB+"/16mm-plastic-led-anlik-basmali-buton-yesil", 21.67, 1, "Stokta", "Kırmızısı tükendi; yeşil = çıkış açık rengiyle de uyumlu.", 0, 0, 1, "voltaj.net: AB6-M 52,16 TL"],
+["7 · Arayüz", "Mikrofon (sesli komut)", "INMP441 I2S MEMS", "D", "INMP441 Mems I2S Çok Yönlü Mikrofon Modülü", DN+"/inmp441-mems-i2s-cok-yonlu-mikrofon-modulu", 153.0, 2, "Stokta · 84", "ESP-SR: Hi ESP + MultiNet7 (EN). BCLK IO45, WS IO46, SD IO38 (v1.1 kartta IO48). Ön panelde 2–3 mm delik + köpük conta. Sepette: +1 yedek.", 0, 0, 1, "voltaj.net: 151,61 TL"],
+["7 · Arayüz", "Buzzer", "Aktif 5 V", "D", "12mm Aktif Buzzer 5V-12V Devreli", DN+"/12mm-aktif-buzzer-5v-12v-devreli", 7.74, 1, "Stokta · 21103", "", 0, 1, 0, "voltaj.net: 10,27 TL"],
+["8 · Soğutma", "Fan", "12 V, 60 mm", "R", "Soğutma Fanı 6015 12V", RB+"/sogutma-fani-6015-12v", 149.23, 1, "Stokta", "80 mm 4 pin PWM fan yerine, 2 telli.", 0, 0, 1, "voltaj.net: 6015 fan yok"],
+["9 · Pasifler", "Direnç paketi", "Metal film 1/4 W, 600 adet", "D", "1/4W Metal Film Direnç Paketi – 600 adet", DN+"/1/4w-metal-film-direnc-paketi-600-adet", 150.55, 1, "Stokta · 385", "Bölücüler, Rinj, pull-up/down, RC.", 0, 0, 0, "voltaj.net: direnç seti yok"],
+["9 · Pasifler", "Yalıtım bandı", "Kapton 5 mm", "D", "Kapton Bant 5mm x 30mt", DN+"/kapton-bant-5mmx30mt", 44.06, 1, "Stokta · 677", "NTC'leri soğutucuya sabitleme, shunt/Kelvin yalıtımı.", 0, 0, 1, "voltaj.net: 5 mm 64,09 TL"],
+["10 · Kablo & bağlantı", "Güç kablosu", "16 AWG silikon", "R", "16 AWG 1 Metre Siyah ve Kırmızı Silikon Kablo", RB+"/16-awg-1-metre-siyah-ve-kirmizi-silikon-kablo", 92.3, 4, "Stokta", "CH2/CH3 güç yolları, modül girişleri, GND dönüşleri. CH1 ve SMPS → bara artık 12 AWG. 4 çift (yedekli).", 0, 0, 1, "voltaj.net: kırmızı 67,23 + siyah 64,18 /m"],
+["10 · Kablo & bağlantı", "Güç kablosu – CH1", "12 AWG silikon (3,3 mm²)", "R", "12 AWG 1 Metre Siyah ve Kırmızı Silikon Kablo", RB+"/12-awg-1-metre-siyah-ve-kirmizi-silikon-kablo", 209.38, 2, "Stokta", "CH1 çıkış + dönüş (2×16 AWG paralel yerine tek damar) ve SMPS → +24 V bara / GND. Rölenin 6,3 mm faston ucuna büyük boy faston/yüksük; banana jakın arka vidasına sığmayabilir, dene.", 0, 0, 1, ""],
+["10 · Kablo & bağlantı", "Sinyal kablosu", "24 AWG – kırmızı", "R", "Çok Damar Montaj Kablosu 24AWG 20m – Kırmızı", RB+"/cok-damar-montaj-kablosu-24awg-20m-kirmizi", 128.18, 1, "Stokta", "", 0, 0, 0, "voltaj.net: tek damar 10 m 83,43 (çok damarlı önerilir)"],
+["10 · Kablo & bağlantı", "Sinyal kablosu", "24 AWG – siyah", "R", "Çok Damar Montaj Kablosu 24AWG 20m – Siyah", RB+"/cok-damar-montaj-kablosu-24awg-20m-siyah", 128.18, 1, "Stokta", "", 0, 0, 0, "voltaj.net: tek damar 10 m 83,43 TL"],
+["10 · Kablo & bağlantı", "Çıkış klemensi – kırmızı", "Banana jak", "D", "Banana Jak Kırmızı", DN+"/banana-jak-kirmizi", 24.24, 3, "Stokta", "Akım değeri yazılmamış; CH1'de kalın kabloyu arkadan vidala.", 0, 0, 0, "voltaj.net: IC-238A 9,95 (muadil)"],
+["10 · Kablo & bağlantı", "Çıkış klemensi – siyah", "Banana jak", "D", "Banana Jak Siyah", DN+"/banana-jak-siyah", 24.24, 3, "Stokta", "", 0, 0, 0, "voltaj.net: IC-238A 9,95 (muadil)"],
+["10 · Kablo & bağlantı", "Klemens", "2 pin 5.08 mm", "R", "KF2EDGV-5.08-2P – Geçmeli Dik Klemens", RB+"/kf2edgv-508-2p", 8.11, 10, "Stokta", "", 0, 0, 0, "voltaj.net: 3P 14,16 TL"],
+["10 · Kablo & bağlantı", "JST-XH konnektör", "2 pin", "R", "JST-XH 2.54mm Soketli 2 Pin Düz", RB+"/jstxh-254mm-duz-2pin-konnektor", 1.86, 10, "Stokta", "Krimp pense gerekir.", 0, 0, 0, "voltaj.net: set 55,89+"],
+["10 · Kablo & bağlantı", "Erkek header", "1×40", "R", "1x40 12 mm 180 Derece Erkek Pin Header", RB+"/1x40-180-12mm", 8.11, 4, "Stokta", "", 0, 0, 0, "voltaj.net: 1×40 10,43 TL"],
+["10 · Kablo & bağlantı", "Dişi header", "10 pin", "R", "10 Pin Dişi Header", RB+"/10-pin-disi-header", 3.097, 10, "Stokta", "", 0, 0, 0, "voltaj.net: —"],
+["10 · Kablo & bağlantı", "Kablo yüksüğü", "İzoleli, 50 adet", "D", "İzoleli Kablo Yüksüğü – Siyah – 50 Adet", DN+"/izoleli-kablo-yuksugu-kirmizi-50-adet", 10.47, 1, "Stokta", "", 0, 0, 0, "voltaj.net: —"],
+["10 · Kablo & bağlantı", "Makaron", "2.4 mm", "D", "2.4mm Isı İle Daralan Makaron (1 m)", DN+"/24mm-isi-ile-daralan-makaron", 6.12, 2, "Stokta", "", 0, 0, 0, "voltaj.net: 2,5 mm stokta yok"],
+["10 · Kablo & bağlantı", "Makaron", "3.2 mm", "D", "3.2mm Isı İle Daralan Makaron (1 m)", DN+"/32mm-isi-ile-daralan-makaron", 6.3, 2, "Stokta", "", 0, 0, 0, "voltaj.net: —"],
+["11 · Mekanik & PCB", "Delikli plaket", "12×12 cm", "D", "12x12 Delikli Plaket", DN+"/12x12-delikli-plaket", 58.14, 2, "Stokta · 1376", "Kontrol ve CC kartı.", 0, 0, 0, "voltaj.net: 52,16 TL"],
+["11 · Mekanik & PCB", "Distans", "M3, 5 mm dişi-erkek", "D", "5mm Dişi-Erkek Metal Distans M3", DN+"/5mm-disi-erkek-metal-distans-vida-boyu-6mm-m3", 3.37, 12, "Stokta · 2583", "M3 somun/vida ayrıca.", 0, 0, 0, "voltaj.net: 6 mm dişi-dişi 4,48 TL"],
+["11 · Mekanik & PCB", "Kasa filamenti", "PETG 1.75 mm", "D", "Gri PETG Filament 1.75mm 1Kg", DN+"/gri-petg-filament-175mm-1kg", 688.5, 2, "Stokta · 10", "Tüm parçalar ≈ 1.1 kg (dolu hacim); deneme baskıları için 2 kg.", 0, 0, 1, "voltaj.net: PETG yok"],
+["11 · Mekanik & PCB", "M3 × 6 YSB vida", "Metrik, 10'lu paket", "V", "M3X6mm YSB Vida – DIN7985 10 Adet", VN+"/m3x6mm-ysb-vida-din7985-yildiz-silindir-basli-civata-pmu4685", 5.01, 5, "Stokta · 20", "40 adet: modül distansları + plaket distansları + yedek. Robotistan'da tanesi 0,82.", 0, 0, 1, "Robotistan/Direnc karşılaştırması nota yazıldı"],
+["11 · Mekanik & PCB", "Pirinç insert somun", "M3 × 4.5 mm, 3D baskı", "B", "M3x4mm Pirinç Insert Somun – 3D Baskı Uyumlu (R001727)", "https://www.robo90.com/m3x45mm-pirinc-insert-somun-3d-baski-uyumlu", 6.0, 18, "Stokta", "Elinde 30 adet var → Var işaretle. 18 kullanılıyor (tava tırnakları 6, panel bossları 12); USB braketi Rev F'de kalktı. Delik Ø4.0 × 6 mm.", 0, 0, 1, "voltaj.net: insert yok"],
+["11 · Mekanik & PCB", "M3 × 8 YSB vida", "Metrik, 10'lu paket", "V", "M3X8mm YSB Vida – DIN7985 10 Adet", VN+"/m3x8mm-ysb-vida-din7985-yildiz-silindir-basli-civata-pmu4686", 5.32, 4, "Stokta · 20", "40 adet: paneller (12) + kapak insertleri (6), sap pimi (2), USB-C panel soketi (2 + somun) + yedek.", 0, 0, 1, "Robotistan/Direnc karşılaştırması nota yazıldı"],
+["11 · Mekanik & PCB", "M3 × 12 YSB vida", "Metrik", "R", "M3 12 mm YSB Yıldız Silindirik Baş Metrik Vida", RB+"/m3-12mm-ysb-yildiz-silindirik-bas-metrik-vida-10-adet", 0.823, 25, "Stokta", "Fan (4) + yedek.", 0, 0, 1, "voltaj.net: 10'lu 6,01 TL"],
+["11 · Mekanik & PCB", "M3 × 20 YSB vida", "Metrik", "R", "M3 20 mm YSB Yıldız Silindirik Baş Metrik Vida", RB+"/m3-20mm-ysb-yildiz-silindirik-bas-metrik-vida-10-adet", 1.44, 25, "Stokta", "Sap borusu birleşimi (1) + yedek.", 0, 0, 1, "voltaj.net: 10'lu 8,17 TL"],
+["11 · Mekanik & PCB", "M3 somun", "DIN934, 10'lu paket", "V", "M3 Altıköşe Beyaz Çelik Somun DIN934 10 Adet", VN+"/m3-altikose-beyaz-celik-somun-din934-pmu4678", 5.27, 3, "Stokta · 20", "30 adet: fan, sap borusu, distanslar, USB-C panel soketi (2).", 0, 0, 1, "Robotistan/Direnc karşılaştırması nota yazıldı"],
+["11 · Mekanik & PCB", "M5 × 25 cıvata", "Metrik", "R", "M5 25mm Yıldız Başlı Civata", RB+"/m5-25mm-yildiz-basli-civata", 3.976, 5, "Stokta", "Sap pivotu (M6 yerine; kasa güncellendi).", 0, 0, 1, "voltaj.net: 10'lu 16,63 TL"],
+["11 · Mekanik & PCB", "M5 somun", "Metrik", "R", "M5 Somun", RB+"/m5-somun", 1.303, 50, "Stokta", "Pivot: yuvadaki somun + kontra somun (4 yeterli; 50'lik paket).", 0, 0, 1, "voltaj.net: 10'lu 5,94 TL"],
+["11 · Mekanik & PCB", "M5 pul", "Metrik", "R", "M5 Pul", RB+"/m5-pul", 0.617, 50, "Stokta", "Sap pivotunda cıvata başı ve kontra somun altına. Kol dişlisi ile kapak arasına KOYMA (kilitleme dişleri kavramaz).", 0, 0, 1, ""]
+];
+const S=D.map(d=>({h:d[3]==='E',o:false}));
+let F='all',SF='all',Q='';
+const fmt=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL';
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function stores(){
+  const box=document.getElementById('stores');box.innerHTML='';
+  Object.entries(SHIP).forEach(([k,v])=>{
+    const req=D.map((d,i)=>i).filter(i=>D[i][3]===k&&!D[i][10]);
+    const tot=req.reduce((a,i)=>a+D[i][6]*D[i][7],0);
+    const left=req.filter(i=>!S[i].h).reduce((a,i)=>a+D[i][6]*D[i][7],0);
+    const free=tot>=v.free;
+    const el=document.createElement('div');el.className='store';
+    el.innerHTML=`<h3><span class="dot" style="background:${v.c}"></span>${v.n}</h3><div class="big">${fmt(tot)}</div><div class="s">${req.length} kalem (zorunlu) · kalan ${fmt(left)}</div><div class="s ${free?'free':'nofree'}">${free?'Ücretsiz kargo ✓ (≥ '+v.free+' TL)':'Kargo ücretli (ücretsiz için '+fmt(v.free-tot)+' daha)'}</div>`;
+    box.appendChild(el)});
+  const all=D.filter(d=>!d[10]).reduce((a,d)=>a+d[6]*d[7],0);
+  const el=document.createElement('div');el.className='store';
+  el.innerHTML=`<h3>Genel toplam</h3><div class="big">${fmt(all)}</div><div class="s">Opsiyoneller hariç, kargo hariç</div>`;
+  box.appendChild(el);
+}
+function render(){
+  const main=document.getElementById('main');main.innerHTML='';
+  [...new Set(D.map(d=>d[0]))].forEach(cat=>{
+    const all=D.map((d,i)=>i).filter(i=>D[i][0]===cat);
+    const idx=all.filter(i=>{const d=D[i],s=S[i];
+      if(SF!=='all'&&d[3]!==SF)return false;
+      if(F==='miss'&&s.h)return false;
+      if(F==='req'&&d[10])return false;
+      if(Q&&!([d[1],d[2],d[4],d[9]].join(' ').toLowerCase().includes(Q)))return false;return true});
+    if(!idx.length)return;
+    const sec=document.createElement('section');
+    sec.innerHTML=`<h2>${esc(cat)}<small>${all.filter(i=>S[i].h).length} / ${all.length} var</small></h2><div class="tw"><table><thead><tr><th>Var</th><th>Sipariş</th><th>Parça</th><th>Mağaza</th><th>Satın alma linki</th><th style="text-align:right">Birim</th><th style="text-align:center">Adet</th><th style="text-align:right">Tutar</th><th>Stok</th><th>Not</th></tr></thead><tbody></tbody></table></div>`;
+    const tb=sec.querySelector('tbody');
+    idx.forEach(i=>{const d=D[i],s=S[i];const tr=document.createElement('tr');
+      if(s.h)tr.classList.add('have');if(s.o)tr.classList.add('ordered');
+      const link=d[5]?`<a class="plink" href="${esc(d[5])}" target="_blank" rel="noopener">${esc(d[4])}</a>`:'<span class="note">—</span>';
+      tr.innerHTML=`<td class="c"><input type="checkbox" aria-label="Var: ${esc(d[1])}" ${s.h?'checked':''}></td>
+<td class="c ord"><input type="checkbox" aria-label="Sipariş: ${esc(d[1])}" ${s.o?'checked':''}></td>
+<td><span class="name">${esc(d[1])}</span>${d[12]?'<span class="tag chg">değişti</span>':''}${d[11]?'<span class="tag own">listende vardı</span>':''}${d[10]?'<span class="tag opt">opsiyonel</span>':''}<div class="val">${esc(d[2])}</div></td>
+<td><span class="st ${d[3]}">${d[3]==='N'?'—':d[3]==='E'?'Elinde':SHIP[d[3]].n}</span></td>
+<td>${link}</td><td class="num">${d[6]?fmt(d[6]):'—'}</td><td class="q">${d[7]}</td><td class="num"><b>${d[6]?fmt(d[6]*d[7]):'—'}</b></td>
+<td><span class="stock ${/Son/.test(d[8])?'low':''}">${esc(d[8])}</span></td><td class="note">${esc(d[9])}${d[13]&&d[3]!=='V'?`<span class="vcmp">${esc(d[13])}</span>`:''}</td>`;
+      const [cH,cO]=tr.querySelectorAll('input');
+      cH.onchange=()=>{S[i].h=cH.checked;render()};cO.onchange=()=>{S[i].o=cO.checked;render()};
+      tb.appendChild(tr)});
+    main.appendChild(sec)});
+  const t=D.length,h=S.filter(s=>s.h).length,o=S.filter(s=>!s.h&&s.o).length;
+  sTotal.textContent=t;sHave.textContent=h;sOrd.textContent=o;sMiss.textContent=t-h-o;
+  sLeft.textContent=fmt(D.reduce((a,d,i)=>a+(!d[10]&&!S[i].h?d[6]*d[7]:0),0));
+  prog.style.width=(h/t*100)+'%';stores();
+}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');F=b.dataset.f;render()});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-s]').forEach(x=>x.classList.remove('on'));b.classList.add('on');SF=b.dataset.s;render()});
+q.oninput=()=>{Q=q.value.trim().toLowerCase();render()};
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+csv.onclick=()=>{const rows=[['Mağaza','Kategori','Parça','Ürün','Link','Birim TL','Adet','Tutar TL','Opsiyonel','Sipariş verildi']];
+  D.forEach((d,i)=>{if(!S[i].h)rows.push([d[3]==='N'?'-':d[3]==='E'?'Elinde':SHIP[d[3]].n,d[0],d[1],d[4],d[5],String(d[6]).replace('.',','),d[7],String((d[6]*d[7]).toFixed(2)).replace('.',','),d[10]?'evet':'hayır',S[i].o?'evet':'hayır'])});
+  dl('lab_psu_eksikler.csv','﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8')};
+save.onclick=()=>dl('lab_psu_bom_durum.json',JSON.stringify(D.map((d,i)=>({p:d[1],u:d[5],h:S[i].h,o:S[i].o})),null,1),'application/json');
+load.onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{JSON.parse(t).forEach(x=>{const i=D.findIndex(d=>d[1]===x.p&&(x.u===undefined||d[5]===x.u));if(i>-1){S[i].h=!!x.h;S[i].o=!!x.o}});render()}catch(err){alert('Dosya okunamadı')}});load.value=''};
+render();
+</script>
+</body>
+</html>
