@@ -16,7 +16,8 @@
 #define PIN_ENC_A       4
 #define PIN_ENC_B       5
 #define PIN_ENC_SW      6
-#define PIN_OUT_BTN     7
+#define PIN_OUT_BTN     7     // DC180 yaylı buton (NO), basınca GND; her basış OUT aç/kapa (toggle yazılımda)
+#define PIN_OUT_LED     48    // DC180 LED'i (aktif HIGH, seri direnç). Kart v1.1 ise MIC_SD 48'de -> bu 38 olur
 #define PIN_ESTOP_SNS   3     // HIGH = acil stop basılı
 
 // INA226 ALERT (aktif LOW, açık drenaj)

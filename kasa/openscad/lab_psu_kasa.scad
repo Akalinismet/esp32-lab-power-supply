@@ -41,10 +41,14 @@ AYAK_D = 20; AYAK_H = 8; AYAK_YUVA = 1.5;
 AYAK_X = 105; AYAK_Y = 18;     // merkezlerin kenardan konumu
 
 /* [Ön panel delikleri – parça gelince kumpasla doğrula] */
-EKRAN_X = -72; EKRAN_Z = 80;      // Rev F: USB-PD soketine yer açmak için 8 mm yukarı
-EKRAN_PENCERE = [74, 50];            // Nextion NX4832K035 görünür alan + pay
-NEXTION_DELIK = [[-46.5,-23.5],[46.5,-23.5],[-46.5,23.5],[46.5,23.5]]; // modül delikleri (ekran merkezine göre)
-NEXTION_DISTANS_H = 6;
+EKRAN_X = -70; EKRAN_Z = 80;      // 08.12: PCB 100.5 genişlik → -72'de sol duvara 0.25 mm giriyordu
+//      // Rev F: USB-PD soketine yer açmak için 8 mm yukarı
+EKRAN_PENCERE = [76.4, 52];          // 08.12 ölçüm: görünür alan (kart kenarına 14.2 sol / 9.9 sağ / 1.5 üst-alt)
+EKRAN_PENCERE_OFS = (14.2 - 9.9)/2;  // görünür alan merkezi kart merkezinin 2.15 mm sağında (konnektör sağda)
+//            // Nextion NX4832K035 görünür alan + pay
+NEXTION_PCB = [100.5, 55, 1.5]; NEXTION_KONN_H = 5.3;   // 08.12 ölçüm
+NEXTION_DELIK = [[-47.3,-24.55],[47.3,-24.55],[-47.3,24.55],[47.3,24.55]]; // Ø3.3, kenardan 1.3 boşluk → merkez 2.95 // modül delikleri (ekran merkezine göre)
+NEXTION_DISTANS_H = 3.9;   // cam önü→PCB önü 3.6 + 0.3 pay (rezistif dokunmatik: cama baskı olmasın)
 // USB-PD şarj soketi (Voltaj MTR-48476): ön çerçeve 91×43, gövde geçmeli. KESİMİ KUMPASLA ÖLÇ!
 USB_X = -72; USB_Z = 33;   // 07.12: çerçeve alt köşedeki panel vidasının başını örtmesin diye 30 → 33
 // 07.12: UCC-316 ürün çizimi — çerçeve 89 × 41 × 5, arka gövde 59 × 30.4 × 16, 2 × Ø4.5 kulak 72.9 aralıklı (uzun eksende).
@@ -56,18 +60,25 @@ USB_VIDA_ARALIK = 72.9;
 USB_GOVDE_DERIN = 16;
 USB_TIRNAK_T = 2.0;                  // geçme tırnakları için içten inceltilmiş panel kalınlığı
 USB_CEP_PAY = 3;
-KOLON_X = -6;
-ACIL_D = 16.3; ACIL_Z = 95;          // Drn958: Ø16 mm pano deliği, kafa Ø33
+KOLON_X = -4;   // 08.12: Nextion konnektörüne +2 mm pay (Drn958 M16x1, kafa Ø33x14, arkada 29.5)
+ACIL_D = 16.3; ACIL_Z = 95;          // Drn958: M16x1 diş (9.5), kafa Ø33 x 14 önde, panel arkası 29.5 ±0.5, çentik yok
 ACIL_CENTIK = [0, 0];                // Ø16 gövdede çentik yok (Ø22 buton için [3.4, 1.9])
 MIC_X = -16; MIC_Z = 30; MIC_D = 2.5; // INMP441 ses deliği (modül arkadan, köpük contalı)
-MIC_CERCEVE = [15.6, 3];             // modül yuvası iç ölçü × yükseklik (arka yüz)
-ENKODER_D = 7.4; ENKODER_Z = 52;     // EC11 mil burcu (M7)
-OUT_D = 16.2; OUT_X = 5; OUT_Z = 18; // 16 mm buton
+MIC_CERCEVE = [14.5, 3];             // 08.12: yaygın INMP441 kartı Ø14 yuvarlak (iki yanı 12'ye düz) ya da 14x14 kare; ikisi de oturur. Delik kartın ortasında
+ENKODER_D = 7.2; ENKODER_Z = 52;     // EC11 boyun Ø6.6 (M7x0.75), dişli boy 6.8
+// KY-040 kartı (08.12 ölçüm): 26.7x19x1.3, kart önü→boyun ucu 13, gövde 11.8x11.5x6.2, mil 27 (kart önünden), D mil
+ENK_CEP = [12.3, 12.0, 1.5];         // panel arkasında kare gövde cebi: dönme engeli + 2.5 mm et (somuna 4.3 mm diş kalır)
+// Topuz (D mil; çap/düz yüz ölçülecek, EC11 standardı 6.0 / 4.5)
+TOPUZ_D = 28; TOPUZ_H = 18; TOPUZ_MIL_D = 6.0; TOPUZ_MIL_DUZ = 4.5; TOPUZ_MIL_DERIN = 12.5; TOPUZ_D_BOY = 7; TOPUZ_PAY = 0.15;  // D kısmı uçtan 7 mm, gerisi yuvarlak
+TOPUZ_ETEK_IC = 15;                  // somun + pulun içine girdiği etek boşluğu
+OUT_D = 15.9; OUT_X = 5; OUT_Z = 18; // DC180 ışıklı yaylı buton: gövde Ø15.4 x 12 diş, ön çerçeve Ø17.5, somun Ø18.1, arkada 23.5
 KANAL_X = [34, 69, 104];
-BANANA_D = 8.2;  BANANA_ARTI_Z = 80; BANANA_EKSI_Z = 54;
-TOGGLE_D = 12.2; TOGGLE_Z = 27;      // KN3C-101 burç çapı (07.12: LED altına girsin diye 24 → 27)
+BANANA_D = 4.4;  BANANA_ARTI_Z = 80; BANANA_EKSI_Z = 54;   // 08.12: M4 saplama (Ø3.8, 14.4 diş), başlık Ø15 x 15.6, somun 7.5, arkada 20.2, lehimli
+TOGGLE_D = 12.2; TOGGLE_Z = 32;      // 08.12: DC153 benzeri, boyun Ø11.5x9, gövde 28.8(dikey)x15.3, arkada 28.2, vidalı uçlar arkaya, kol 16.8 → gövde z 17.6..46.4 (LED somunu ve banana − somunu arasında)
 // 07.12: kanal başına "giriş açık" LED'i — IC-224 metal 5 mm LED soketi, toggle'ın solunda. Delik ölçülecek (tipik M8).
-LED_D = 8.1; LED_DX = 0; LED_Z = 10;   // 07.12: toggle'ın ALTINDA (somun tavanın tabanına değmesin diye z ≥ 9.5)
+LED_D = 7.9; LED_DX = 0; LED_Z = 10;
+LED_CEP = [12.5, 1.0];               // 08.12 IC-224: diş Ø7.5 x 6.6, yaka Ø9, somun 11, arkada 14.5 → arkadan Ø12.5 x 1 cep, somuna 3.6 mm diş
+//   // 07.12: toggle'ın ALTINDA (somun tavanın tabanına değmesin diye z ≥ 9.5)
 
 /* [Arka panel] */
 IEC_X = -90; IEC_Z = 80;
@@ -358,14 +369,14 @@ module on_panel() {
       }
     }
     // ekran penceresi (ön yüzde 45° pah)
-    translate([EKRAN_X, 0, EKRAN_Z]) {
+    translate([EKRAN_X+EKRAN_PENCERE_OFS, 0, EKRAN_Z]) {
       translate([-EKRAN_PENCERE[0]/2, -PANEL_T-e, -EKRAN_PENCERE[1]/2]) cube([EKRAN_PENCERE[0], PANEL_T+2*e, EKRAN_PENCERE[1]]);
       hull() {
         translate([-EKRAN_PENCERE[0]/2, -PANEL_T-e, -EKRAN_PENCERE[1]/2]) cube([EKRAN_PENCERE[0], e, EKRAN_PENCERE[1]]);
         translate([-EKRAN_PENCERE[0]/2+1.5, -PANEL_T+1.5, -EKRAN_PENCERE[1]/2+1.5]) cube([EKRAN_PENCERE[0]-3, e, EKRAN_PENCERE[1]-3]);
       }
     }
-    for (p = NEXTION_DELIK) translate([EKRAN_X+p[0], -PANEL_T-e, EKRAN_Z+p[1]]) rotate([-90,0,0]) cylinder(d = 2.6, h = PANEL_T+NEXTION_DISTANS_H+2*e);
+    for (p = NEXTION_DELIK) translate([EKRAN_X+p[0], -PANEL_T+1.2, EKRAN_Z+p[1]]) rotate([-90,0,0]) cylinder(d = 2.6, h = PANEL_T-1.2+NEXTION_DISTANS_H+e);   // ön yüzde 1.2 mm et kalır (kör delik)
     // USB-PD soketi: kesim + içten inceltme cebi (geçme tırnakları için)
     translate([USB_X, -PANEL_T-e, USB_Z]) rotate([-90,0,0]) yuvarlak_kutu_c([USB_KESIM[0], USB_KESIM[1], PANEL_T+2*e], USB_KESIM_R);
     for (sx = [-1,1]) translate([USB_X + sx*USB_VIDA_ARALIK/2, -PANEL_T-e, USB_Z]) rotate([-90,0,0]) cylinder(d = M3_GECIS, h = PANEL_T+2*e);
@@ -373,6 +384,7 @@ module on_panel() {
     panel_delik(KOLON_X, ACIL_Z, ACIL_D);
     translate([KOLON_X-ACIL_CENTIK[0]/2, -PANEL_T-e, ACIL_Z+ACIL_D/2-0.5]) cube([ACIL_CENTIK[0], PANEL_T+2*e, ACIL_CENTIK[1]+0.5]);
     panel_delik(KOLON_X, ENKODER_Z, ENKODER_D);
+    translate([KOLON_X-ENK_CEP[0]/2, -ENK_CEP[2], ENKODER_Z-ENK_CEP[1]/2]) cube([ENK_CEP[0], ENK_CEP[2]+e, ENK_CEP[1]]);   // EC11 kare gövde cebi (arka yüz)
     panel_delik(MIC_X, MIC_Z, MIC_D);
     panel_delik(OUT_X, OUT_Z, OUT_D);
     for (cx = KANAL_X) {
@@ -380,6 +392,7 @@ module on_panel() {
       panel_delik(cx, BANANA_EKSI_Z, BANANA_D);
       panel_delik(cx, TOGGLE_Z, TOGGLE_D);
       panel_delik(cx + LED_DX, LED_Z, LED_D);
+      translate([cx + LED_DX, -LED_CEP[1], LED_Z]) rotate([-90,0,0]) cylinder(d = LED_CEP[0], h = LED_CEP[1]+e, $fn = 48);
     }
     // gövde vida delikleri
     for (x = ON_ALT_X) translate([x, -PANEL_T, ALT_BOSS_Z]) havsa_delik(PANEL_T);
@@ -397,7 +410,7 @@ module on_panel_yazilari() {
   yazi_xz(KOLON_X, 121, "ACIL STOP", 3.2);
   yazi_xz(KOLON_X, 32, "AYAR", 3.2);
   yazi_xz(MIC_X, MIC_Z - 6.5, "MIC", 2.8);
-  yazi_xz(OUT_X, 7.5, "OUT", 3.2);
+  yazi_xz(OUT_X, 5.5, "OUT", 3.2);   // çerçeve alt kenarı z 9.25
   for (i = [0:2]) {
     cx = KANAL_X[i];
     translate([cx-15, -PANEL_T-e, 107.5]) cube([30, YAZI_DERIN+e, 9]);   // renk dolgusu için çerçeve
@@ -558,8 +571,8 @@ module kuklalar() {
   color("#333") translate([USBC_X, D-22, USBC_Z]) rotate([-90,0,0]) yuvarlak_kutu_c([USBC_KESIM[0]-1, USBC_KESIM[1]-1, 22], 1.5); // gövde
   color("red") translate([KOLON_X, -PANEL_T-12, ACIL_Z]) rotate([90,0,0]) cylinder(d = 33, h = 10);
   color("black") translate([KOLON_X, 0, ACIL_Z]) rotate([-90,0,0]) cylinder(d = 20, h = 38);
-  for (cx = KANAL_X) { color("red") translate([cx, -PANEL_T, BANANA_ARTI_Z]) rotate([90,0,0]) cylinder(d = 13, h = 14);
-                       color("black") translate([cx, -PANEL_T, BANANA_EKSI_Z]) rotate([90,0,0]) cylinder(d = 13, h = 14);
+  for (cx = KANAL_X) { color("red") translate([cx, -PANEL_T, BANANA_ARTI_Z]) rotate([90,0,0]) cylinder(d = 15, h = 15.6);
+                       color("black") translate([cx, -PANEL_T, BANANA_EKSI_Z]) rotate([90,0,0]) cylinder(d = 15, h = 15.6);
                        color("silver") translate([cx, -PANEL_T, TOGGLE_Z]) rotate([90,0,0]) cylinder(d = 3, h = 20); }
 }
 
@@ -741,5 +754,32 @@ else if (PARCA == "arka_panel") translate([0, 0, D+PANEL_T]) rotate([-90,0,0]) a
 else if (PARCA == "sap_kolu") sap_kolu();                                           // 2 adet bas
 else if (PARCA == "sap_boru_a") translate([GECME_L, 0, BORU_DUZ]) sap_boru_a();      // düz yüz tablada
 else if (PARCA == "sap_boru_b") translate([0, 0, BORU_DUZ]) rotate([0,0,180]) mirror([1,0,0]) sap_boru_b();
+else if (PARCA == "topuz") topuz();                                                 // üst yüz tablada
+else if (PARCA == "topuz_test") topuz_test();                                       // D mil oturma testi
 else if (PARCA == "ayak") ayak();                                                   // TPU, 4 adet bas
 
+
+// =====================================================================
+//  ENKODER TOPUZU  (D mil, tırtıllı kenar, etekli; üst yüz tablada basılır)
+// =====================================================================
+module d_mil(d, duz, h) intersection() { cylinder(d = d, h = h, $fn = 48); translate([-d/2, -d/2, 0]) cube([d, duz, h]); }
+module topuz() {
+  difference() {
+    union() {
+      cylinder(d = TOPUZ_D - 2, h = TOPUZ_H, $fn = 96);
+      for (a = [0:10:350]) rotate(a) translate([TOPUZ_D/2 - 1.2, 0, 0]) cylinder(d = 2.2, h = TOPUZ_H - 1.5, $fn = 12);   // tırtıl
+    }
+    // üst yüz (tablada) işaret çizgisi
+    translate([-0.6, TOPUZ_D/2 - 9, -e]) cube([1.2, 7, 0.6]);
+    // etek: somun + pul boşluğu
+    translate([0, 0, TOPUZ_H - 4]) cylinder(d = TOPUZ_ETEK_IC, h = 4 + e, $fn = 64);
+    // D mil deliği (ağızda pah)
+    translate([0, 0, TOPUZ_H - 4 - TOPUZ_MIL_DERIN]) d_mil(TOPUZ_MIL_D + 2*TOPUZ_PAY, TOPUZ_MIL_DUZ + TOPUZ_PAY, TOPUZ_D_BOY + e);
+    translate([0, 0, TOPUZ_H - 4 - TOPUZ_MIL_DERIN + TOPUZ_D_BOY]) cylinder(d = TOPUZ_MIL_D + 2*TOPUZ_PAY, h = TOPUZ_MIL_DERIN - TOPUZ_D_BOY + e, $fn = 48);
+    translate([0, 0, TOPUZ_H - 4 - 0.8]) cylinder(d1 = TOPUZ_MIL_D, d2 = TOPUZ_MIL_D + 1.6, h = 0.8 + e, $fn = 48);
+  }
+}
+module topuz_test() difference() {
+  cylinder(d = 12, h = 8, $fn = 48);
+  translate([0, 0, 1]) d_mil(TOPUZ_MIL_D + 2*TOPUZ_PAY, TOPUZ_MIL_DUZ + TOPUZ_PAY, 8);
+}
