@@ -150,9 +150,19 @@ IZGARA = concat(
 KAB_H = 3; KAB_T = 2;                  // taban kaburgaları (modül plakaları z = 8'de, kaburga üstü z = 6)
 
 // Yerleşim planı (yalnız kukla / kontrol için): [ad, [x0,y0], [en,boy], yükseklik]
+// 08.12: KONTROL KARTI ARA KATI — 100x100 pertinaks, MP1584'ler ve +24 V klemensin üstünde
+KK_PERT = [100, 100, 1.6];           // pertinaks (08.12: eldeki plaket 10x10 cm)
+KK_X0 = 16; KK_Y0 = 77;              // pertinaks sol-ön köşesi: klemens vidaları (x 12.2) açıkta kalsın diye +3; CH1 (y 178.6) önce biter
+KK_Z = 60;                           // pertinaks alt yüzü
+KK_T = 3; KK_BOSS_H = 7; KK_KABURGA_H = 4;  /* kaburga üstü ile pertinaks arası 3 mm: alt yüz lehimleri değmez */   // plaka kalınlığı, pertinaks boss'u (lehim/bacak boşluğu), üst kaburga
+KK_PLAKA_Z = KK_Z - KK_BOSS_H - KK_T;        // = 50 → metal aralayıcı boyu = 50 - (TABAN+IZ_BOSS_H) = 42
+KK_ARALAYICI = [[2,3],[4,3],[2,6],[4,6]];    // ızgara S3/S5 × R4/R7 (S2 klemens plakasına değiyor)
+KK_PERT_DELIK = [[4,4],[96,4],[4,96],[96,96],[50,4],[50,96]];   // pertinakste açılacak Ø3.2 delikler (yerel)
+KK_SERIT = 8;                        // plaka şerit genişliği
+KK_KOSE_INSERT = true;               // 4 köşe boss'unda M3 pirinç insert (istif aralayıcısının erkek ucu buraya); ortadaki 2 boss Ø2.6 kılavuz
+KK_KAT2 = true; KK_KAT_ARALIK = 25;  // 2. kat: 100x100 pertinaks, 4 köşede M3 erkek-dişi 25 mm aralayıcı (1. kat üstü z 61.6 → 2. kat altı z 86.6)
 MODULLER = [
   ["CH3 400W boost",    [ 38,  42], [77, 48], 25],
-  ["Kontrol karti",     [ 30, 100], [62, 70], 15],   // 06.12: +24 V klemensi S1 sütununa geldi → kart sağa kaydı (ya da ara kat B)
   ["Role + Q11 karti",  [  4,  42], [28, 55], 20]
 ];
 
@@ -556,8 +566,6 @@ module kuklalar() {
     color("royalblue", 0.85) translate([m[1][0], m[1][1], z0+PLAKA_T+5]) cube([m[2][0], m[2][1], 1.6]);
     color("gainsboro", 0.35) translate([m[1][0]+2, m[1][1]+2, z0+PLAKA_T+6.6]) cube([m[2][0]-4, m[2][1]-4, m[3]]);
   }
-  color("dimgray") translate([EKRAN_X-50, 0, EKRAN_Z-27.75]) cube([100, 8, 55.5]);   // Nextion
-  color("#222") translate([USB_X, -PANEL_T, USB_Z]) rotate([90,0,0]) yuvarlak_kutu_c([USB_CERCEVE[0], USB_CERCEVE[1], 5], 10);   // USB-PD çerçeve (5 mm)
   color("#333") translate([USB_X, 0, USB_Z]) rotate([-90,0,0]) yuvarlak_kutu_c([59, 30.4, USB_GOVDE_DERIN], USB_KESIM_R); // USB-PD gövde 59 × 30.4 × 16
   color("gainsboro", 0.9) translate([41+6, 36+4, TABAN+6+1.6]) cube([65, 40, 18]);   // CH3 boost soğutucu
   color("black") translate([52, D-15, FAN_Z-30]) cube([60, 15, 60]);                 // fan
@@ -569,11 +577,6 @@ module kuklalar() {
   color("#222") translate([SIGORTA_X-14, D-34, SIGORTA_Z-6.5]) cube([28, 34, 13]);   // CH1 devre kesici gövdesi
   color("#222") translate([USBC_X, D+PANEL_T, USBC_Z]) rotate([-90,0,0]) yuvarlak_kutu_c([35, 11, 2.5], 5.5);          // USB-C flanş
   color("#333") translate([USBC_X, D-22, USBC_Z]) rotate([-90,0,0]) yuvarlak_kutu_c([USBC_KESIM[0]-1, USBC_KESIM[1]-1, 22], 1.5); // gövde
-  color("red") translate([KOLON_X, -PANEL_T-12, ACIL_Z]) rotate([90,0,0]) cylinder(d = 33, h = 10);
-  color("black") translate([KOLON_X, 0, ACIL_Z]) rotate([-90,0,0]) cylinder(d = 20, h = 38);
-  for (cx = KANAL_X) { color("red") translate([cx, -PANEL_T, BANANA_ARTI_Z]) rotate([90,0,0]) cylinder(d = 15, h = 15.6);
-                       color("black") translate([cx, -PANEL_T, BANANA_EKSI_Z]) rotate([90,0,0]) cylinder(d = 15, h = 15.6);
-                       color("silver") translate([cx, -PANEL_T, TOGGLE_Z]) rotate([90,0,0]) cylinder(d = 3, h = 20); }
 }
 
 
@@ -748,6 +751,13 @@ else if (PARCA == "m_arka_panel") arka_panel();
 else if (PARCA == "m_sap") sap_basit(112);
 else if (PARCA == "m_ayaklar") for (x = [-AYAK_X, AYAK_X], y = [AYAK_Y, D-AYAK_Y]) translate([x, y, -AYAK_H+AYAK_YUVA]) ayak();
 else if (PARCA == "m_kukla") kuklalar();
+else if (PARCA == "m_kontrol_plaka") kontrol_plaka();
+else if (PARCA == "m_kontrol_pert") kontrol_kukla_pert();
+else if (PARCA == "m_kontrol_metal") kontrol_kukla_metal();
+else if (PARCA == "plaka_kontrol") translate([-KK_X0, -KK_Y0, -KK_PLAKA_Z]) kontrol_plaka();   // alt yüz tablada
+else if (PARCA == "m_on_kirmizi") on_kukla_kirmizi();
+else if (PARCA == "m_on_siyah") on_kukla_siyah();
+else if (PARCA == "m_on_metal") on_kukla_metal();
 else if (PARCA == "kapak") translate([0, D, H]) rotate([180,0,0]) kapak();           // üst yüz tablada
 else if (PARCA == "on_panel") translate([0, 0, PANEL_T]) rotate([90,0,0]) on_panel(); // ön yüz tablada
 else if (PARCA == "arka_panel") translate([0, 0, D+PANEL_T]) rotate([-90,0,0]) arka_panel(); // dış yüz tablada
@@ -782,4 +792,81 @@ module topuz() {
 module topuz_test() difference() {
   cylinder(d = 12, h = 8, $fn = 48);
   translate([0, 0, 1]) d_mil(TOPUZ_MIL_D + 2*TOPUZ_PAY, TOPUZ_MIL_DUZ + TOPUZ_PAY, 8);
+}
+
+// =====================================================================
+//  ÖN PANEL PARÇA KUKLALARI (08.12 ölçüleri) — önizleme renk grupları
+// =====================================================================
+module on_kukla_kirmizi() {
+  translate([KOLON_X, -PANEL_T, ACIL_Z]) rotate([90,0,0]) { cylinder(d = 26, h = 4); translate([0,0,4]) cylinder(d1 = 33, d2 = 30, h = 10, $fn = 64); }   // Drn958 mantar
+  for (cx = KANAL_X) translate([cx, -PANEL_T, BANANA_ARTI_Z]) rotate([90,0,0]) born_jak();
+  translate([OUT_X, -PANEL_T-3, OUT_Z]) rotate([90,0,0]) cylinder(d = 12.8, h = 3, $fn = 48);                // OUT basma yüzü (LED'li)
+  for (cx = KANAL_X) translate([cx + LED_DX, -PANEL_T-6.5, LED_Z]) rotate([90,0,0]) sphere(d = 5, $fn = 24);  // LED
+}
+module born_jak() { cylinder(d = 15, h = 8, $fn = 48); translate([0,0,8]) cylinder(d = 12, h = 7.6, $fn = 48); }
+module on_kukla_siyah() {
+  color("#222") translate([USB_X, -PANEL_T, USB_Z]) rotate([90,0,0]) yuvarlak_kutu_c([USB_CERCEVE[0], USB_CERCEVE[1], 5], 10);   // USB-PD çerçeve (5 mm)
+  for (cx = KANAL_X) translate([cx, -PANEL_T, BANANA_EKSI_Z]) rotate([90,0,0]) born_jak();
+  translate([OUT_X, -PANEL_T, OUT_Z]) rotate([90,0,0]) difference() { cylinder(d = 17.5, h = 3, $fn = 48); translate([0,0,-e]) cylinder(d = 13, h = 3+2*e, $fn = 48); }
+  translate([OUT_X, 0, OUT_Z]) rotate([-90,0,0]) cylinder(d = 15.4, h = 23.5, $fn = 48);
+  translate([KOLON_X, -PANEL_T-2.5, ENKODER_Z]) rotate([90,0,0]) topuz_kukla();                               // topuz (etek panele bakar)
+  translate([KOLON_X, 0, ACIL_Z]) rotate([-90,0,0]) cylinder(d = 20, h = 29.5);                                // acil stop arkası
+  translate([EKRAN_X, 0, EKRAN_Z]) {                                                                           // Nextion
+    translate([-38.2+EKRAN_PENCERE_OFS-4.25, 0, -26-1.5]) cube([84.9, 3.6, 55]);                               // cam
+    translate([-NEXTION_PCB[0]/2, 3.6, -NEXTION_PCB[1]/2]) cube([NEXTION_PCB[0], 1.5, NEXTION_PCB[1]]);
+  }
+  for (cx = KANAL_X) translate([cx-15.3/2, 0, TOGGLE_Z-14.4]) cube([15.3, 28.2, 28.8]);                       // toggle gövdesi
+  translate([KOLON_X-8.35, -ENK_CEP[2]+6.2, ENKODER_Z-11]) cube([19, 1.3, 26.7]);                              // KY-040 kartı
+  translate([MIC_X-7, 0.5, MIC_Z-7]) cube([14, 1.6, 14]);                                                      // INMP441
+}
+module topuz_kukla() translate([0,0,TOPUZ_H]) mirror([0,0,1]) topuz();
+module on_kukla_metal() {
+  for (cx = KANAL_X) {
+    translate([cx, -PANEL_T, TOGGLE_Z]) rotate([90,0,0]) cylinder(d = 11.5, h = 3, $fn = 6);                  // somun
+    translate([cx, -PANEL_T-3, TOGGLE_Z]) rotate([75,0,0]) cylinder(d1 = 4, d2 = 3, h = 16.8, $fn = 24);      // kol (yukarı = I)
+    translate([cx + LED_DX, -PANEL_T, LED_Z]) rotate([90,0,0]) cylinder(d = 9, h = 4, $fn = 32);              // IC-224 yaka
+  }
+  translate([KOLON_X, -PANEL_T, ENKODER_Z]) rotate([90,0,0]) cylinder(d = 9, h = 2, $fn = 6);                  // M7 somun
+}
+
+// =====================================================================
+//  KONTROL KARTI TAŞIYICI PLAKA  (metal M3 aralayıcıların üstüne vidalanır,
+//  pertinaks plakadaki 6 boss'a M3 ile; baskı: alt yüz tablada, desteksiz)
+// =====================================================================
+function kk_ara_yerel(a) = [IZ_X0 + a[0]*IZ_ADIM - KK_X0, IZ_Y0 + a[1]*IZ_ADIM - KK_Y0];
+module kk_seritler2d(w) {
+  L = KK_PERT[0]; B = KK_PERT[1];
+  difference() { square([L, B]); translate([w, w]) square([L-2*w, B-2*w]); }          // çerçeve
+  for (a = KK_ARALAYICI) { p = kk_ara_yerel(a);
+    translate([p[0]-w/2, 0]) square([w, B]); translate([0, p[1]-w/2]) square([L, w]); }
+  translate([KK_PERT_DELIK[4][0]-w/2, 0]) square([w, B]);                              // orta şerit
+}
+module kontrol_plaka() {
+  translate([KK_X0, KK_Y0, KK_PLAKA_Z]) difference() {
+    union() {
+      linear_extrude(KK_T) kk_seritler2d(KK_SERIT);
+      for (a = KK_ARALAYICI) translate(concat(kk_ara_yerel(a), 0)) cylinder(d = 12, h = KK_T, $fn = 40);
+      translate([0,0,KK_T-e]) linear_extrude(KK_KABURGA_H+e) offset(delta = -(KK_SERIT-2)/2) kk_seritler2d(KK_SERIT);   // 2 mm üst kaburgalar (sertlik)
+      intersection() { cube([KK_PERT[0], KK_PERT[1], 30]);
+        for (i = [0:len(KK_PERT_DELIK)-1]) translate([KK_PERT_DELIK[i][0], KK_PERT_DELIK[i][1], 0]) cylinder(d = (KK_KOSE_INSERT && i < 4) ? 8.5 : 7.5, h = KK_T + KK_BOSS_H, $fn = 32); }
+    }
+    for (a = KK_ARALAYICI) translate(concat(kk_ara_yerel(a), -e)) { cylinder(d = 3.4, h = 20, $fn = 24); translate([0,0,KK_T]) cylinder(d = 7, h = 10, $fn = 32); }  // vida + baş için kaburga boşluğu
+    for (i = [0:len(KK_PERT_DELIK)-1]) { p = KK_PERT_DELIK[i];
+      if (KK_KOSE_INSERT && i < 4) translate([p[0], p[1], KK_T + KK_BOSS_H - INSERT_L]) insert_delik(INSERT_L + e);   // M3 insert
+      else translate([p[0], p[1], 1.5]) cylinder(d = 2.6, h = 20, $fn = 20); }      // M3 kılavuz (kör)
+    // kablo bağı yarıkları (çerçevede)
+    for (t = [20, 80]) { translate([t-2, KK_SERIT/2-1.25, -e]) cube([4, 2.5, 20]); translate([t-2, KK_PERT[1]-KK_SERIT/2-1.25, -e]) cube([4, 2.5, 20]); }
+  }
+}
+module kontrol_kukla_metal() {
+  for (a = KK_ARALAYICI) translate([IZ_X0 + a[0]*IZ_ADIM, IZ_Y0 + a[1]*IZ_ADIM, TABAN+IZ_BOSS_H]) cylinder(d = 5.5, h = KK_PLAKA_Z-(TABAN+IZ_BOSS_H), $fn = 6);
+  if (KK_KAT2) for (i = [0:3]) translate([KK_X0 + KK_PERT_DELIK[i][0], KK_Y0 + KK_PERT_DELIK[i][1], KK_Z + KK_PERT[2]]) cylinder(d = 5.5, h = KK_KAT_ARALIK, $fn = 6);
+}
+module kontrol_kukla_metal_eski() for (a = KK_ARALAYICI) translate([IZ_X0 + a[0]*IZ_ADIM, IZ_Y0 + a[1]*IZ_ADIM, TABAN+IZ_BOSS_H]) cylinder(d = 5.5, h = KK_PLAKA_Z-(TABAN+IZ_BOSS_H), $fn = 6);
+module kontrol_kukla_pert() { kk_pert1(); if (KK_KAT2) translate([0, 0, KK_PERT[2] + KK_KAT_ARALIK]) kk_pert1();
+  // 1. kattaki en yüksek parça: ESP32 DevKitC-1 dişi header üstünde (~18 mm)
+  translate([KK_X0 + 17, KK_Y0 + 64, KK_Z + KK_PERT[2]]) cube([63, 25.5, 18]); }
+module kk_pert1() translate([KK_X0, KK_Y0, KK_Z]) difference() {
+  cube(KK_PERT);
+  for (p = KK_PERT_DELIK) translate([p[0], p[1], -e]) cylinder(d = 3.2, h = 5, $fn = 16);
 }

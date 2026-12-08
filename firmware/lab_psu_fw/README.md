@@ -68,7 +68,8 @@ Onay adımı "thirteen / thirty", "twelve point five / twenty point five" gibi k
 ## Ayar ipuçları
 - Ses çok düşük / tanıma zayıf → `voice.c` içinde `MIC_SHIFT` 14 → 13. Kırpılıyorsa 15.
 - Fan çalışırken tanıma oranını mutlaka test et; gerekirse `AFE_MODE_HIGH_PERF`.
-- Kartın RGB LED'i IO38'deyse (v1.1) `PIN_MIC_SD` → 48 yap.
+- `PIN_OUT_LED` = IO48 (DC180 OUT buton LED'i, 220 Ω). Kartın RGB LED'i IO38'deyse (v1.1) `PIN_MIC_SD` → 48, `PIN_OUT_LED` → 38 yap.
+- OUT butonu: her basış aç / kapa. Açarken sıra: ayarla → INA226 ile doğrula → röle / Q11. LED: sönük = kapalı, sürekli = açık, yavaş = doğrulanıyor, hızlı = hata.
 - Komut / aralık / adım değiştirmek: `tools/gen_voice_cmds.py` düzenle → `python3 tools/gen_voice_cmds.py`. Bir listeye en fazla ~190 değer.
 - Liste değişimi (`esp_mn_commands_update`) birkaç yüz ms sürebilir; "channel two voltage" sonrası bipten sonra konuş.
 

@@ -1,16 +1,19 @@
-# LAB PSU — Proje Özeti (Rev F · 03.12.2026, tava güncellemesi)
+# LAB PSU — Proje Özeti (şema Rev H · 08.12.2026)
 
 Projenin verilen kararlarının özeti. Yeni sohbetlerde başlangıç noktası olarak kullanılır.
+Kaynak dosyalar GitHub'da: https://github.com/Akalinismet/esp32-lab-power-supply
 
 ## Kanallar
 | Kanal | Modül | Aralık | Shunt / INA226 | Röle | Koruma | CC |
 |---|---|---|---|---|---|---|
 | CH1 | 300 W 20 A buck (Robocombo), güç yolu 12 AWG | 1.25–22 V / 20 A | 3×5 mΩ ∥ ≈1.67 mΩ / 0x40 | K1 JQX-15F 24 V 30 A | CB1 20 A (arka panel) + P6KE33A | modülün CC potu ≈20 A + yazılım OCP (INA226 ALERT) |
-| CH2 | LM2577 + LM2596 buck-boost | 1.25–30 V / 3 A | 20 mΩ / 0x41 | K2 HJR-3FF 5 V 10 A | F2 5 A + P6KE39CA | U13 INA139 (RL 47k) + U20A LM358 |
+| CH2 | LM2577 + LM2596 buck-boost (XW036FR4; kendi CC potu en yüksekte) | 1.25–30 V / 3 A | 20 mΩ / 0x41 | K2 HJR-3FF 5 V 10 A | F2 5 A + P6KE39CA | U13 INA139 (RL 47k) + U20A LM358 |
 | CH3 | 400 W 15 A boost (10–60 V giriş, Voltaj.net) | 24–55 V / 3 A (giriş ≈ 7.5 A) | 20 mΩ **eksi hatta** / 0x44, VBUS R34/R35 100k bölücü + 39 V zener | **Q11 IRF540 (N'siz, 77 mΩ ≈ 0.7 W → TO-220 soğutucu)**, kapı U23 PC817 (LED RLY_GND üzerinden) | F3 5 A + 1.5KE68A | U22A LM358 ×48 (0.96 V/A) + U20B |
-| Giriş | Mervesan MT-200-24 SMPS 24 V 8.3 A (199 W; aşırı yükte kilitlenir → AC kes-aç) | — | 2×5 mΩ ∥ = 2.5 mΩ / 0x45 | — | F1 10 A, IEC C14 sigortalı+anahtarlı (**T3A gecikmeli seramik**, kalkış akımı 60 A), RT1 NTC 20 Ω | — |
+| Giriş | Mervesan MT-200-24 SMPS 24 V 8.3 A (199 W; aşırı yükte kilitlenir → AC kes-aç) | — | 2×5 mΩ ∥ = 2.5 mΩ / 0x45 | — | F1 10 A, IEC PNF201-GFS (EMI filtre + sigorta + anahtar, vidalı; **T3A gecikmeli seramik**, kalkış akımı 60 A), RT1 NTC 20 Ω | — |
 
-Yardımcı: U15 MP1584 12 V (fan), U16 LM2596 5 V ray, **U17 USB-PD soketi** (PD3.0 Type-C + 2×USB-A, 12–24 V giriş, 18 W) +24 V barasından F4 2 A sigortayla. Eski LM2596S çift USB + QC3.0 modülleri çıkarıldı.
+Yardımcı: U15 MP1584 12 V (fan, LM358), **U16 MP1584 5.1 V** lojik ray, **U17 USB-PD soketi UCC-316** (PD3.0 + 2×USB-A, 12–24 V) F4 2 A sigortayla.
+**+24 V dağıtım:** 10'lu sultan klemens (köprülü, besleme ortadan 12 AWG). **GND:** 12 vidalı pirinç bara = yıldız noktası (kontrol GND tek kabloyla).
+**Kanal LED'leri:** toggle'ın modül tarafı → 3.3 kΩ → 5 mm LED (IC-224 metal soket, toggle altında) → GND.
 
 Kanal başına modül girişinde ağır hizmet toggle (SPDT ON-ON, ON-OFF olarak) → denetleyiciden bağımsız kesme.
 **CH3 alt taraf:** 55 V'ta INA226/INA139/HJR-3FF sınır dışı ve 60 V yüksek taraf ölçüm entegresi TR stoklarında yok → shunt + çıkış anahtarı eksi hatta. J3− başka kanalın eksisine bağlanmaz.
@@ -28,7 +31,7 @@ Ters akım diyotları D1–D2 takılmıyor (VBUS diyottan önce = IN− ölçül
 ## ESP32-S3 pinleri (DevKitC-1 N16R8)
 SDA0 8 · SCL0 9 · SDA1 10 · SCL1 11 · NX_TX 17 · NX_RX 18 · ENC_A 4 · ENC_B 5 · ENC_SW 6 · OUT_BTN 7 · ESTOP_SNS 3 ·
 ALERT1/2/3 12/13/14 · ISET1/2/3 16/39/15 · RLY1/2/3 21/40/41 · FAN_PWM 42 · BUZZER 47 · NTC1/2 1/2 ·
-MIC_BCLK 45 · MIC_WS 46 · MIC_SD 38 (v1.1 kartta 48). Boş: IO48 (ya da IO38).
+MIC_BCLK 45 · MIC_WS 46 · MIC_SD 38 · **OUT_LED 48** (Rev H; v1.1 kartta MIC_SD 48 / OUT_LED 38). Boş GPIO kalmadı (IO43/44 debug).
 
 I2C0: INA226 0x40/41/44/45, MCP4725 0x60/0x61, AHT10 0x38. I2C1: MCP4725 0x60 (CH3).
 INA226: CONFIG 0x4527, CAL CH1 3072 / CH2 2560 / CH3 2560 / giriş 2048. U7 VBUS = VO3+ × ½ (vbus_gain ≈ 2.12, kalibrasyonda düzeltilir).
@@ -38,6 +41,7 @@ INA modülleri: R100 sökülür, fazla pull-up'lar sökülür, giriş filtresi y
 - Q1–Q5 BC337-40, taban 1 kΩ + 10 kΩ B-E; flyback 1N5819; D4 1N5819 (ESP 5 V).
 - Röle bobinleri RLY_GND üzerinden Drn958 (NC, bas-kilitle) ile GND'ye döner; R56 10k RLY_GND→3V3; D5 1N4148 → IO3.
 - Röle sırası: **DAC ile ayarla → INA226 ile doğrula (±%5) → röleyi çek** (CH3'te Q11'i iletime sok).
+- **OUT butonu (DC180 ışıklı yaylı):** her basış aç / kapa; açarken yukarıdaki sıra, kapatırken hemen keser; acil stop basılıyken açmaz. LED (IO48 → 220 Ω, dirençsiz LED): sönük = kapalı, sürekli = açık (röle çekildikten sonra), yavaş = doğrulanıyor, hızlı = hata + buzzer.
 - Acil stop basılıyken sesli/ekran ayar komutları kilitli, kapatma komutları çalışır.
 - Kodda sabit sınırlar: kanal V/I aralıkları, toplam ≈190 W (SMPS %110 üstünde kilitlenir, ancak şebeke anahtarıyla geri gelir), 75 °C'de kes, giriş 15 A, fan tam devir 60 °C.
 
@@ -50,30 +54,34 @@ Değer listeleri çalışırken yüklenir (MultiNet ≤ ~200 komut). Gerilim: 10
 Sayfalar: 0 main · 1 kanal · 2 grafik · 3 koruma · 4 sistem · 5 kp (tuş takımı) · 6 ses · 7 estop. Alt menü GENEL · KANAL · GRAFİK · KORUMA · SİSTEM.
 HMI'de yalnız 8 sayfa + 8 arka plan resmi + 6 font (iso-8859-9; Inter 12/16, Consolas 16/24/32/48) + grafik sayfasında **tek dalga formu** (s0, id 1).
 Program.s: `baud=115200`, `sendxy=1`. ESP tüm değişken yazıları `xstr`, çubukları `fill` ile çizer; dokunma koordinatları `nx_layout.h` bölgeleriyle eşlenir.
-Kaynak: `lab_psu_nextion/spec.py` → `build.py` (resimler) + `gen_layout.py` (`nx_layout.h`). `main.c`'de `DEMO_MODEL 1` ile donanımsız denenebilir.
+Kaynak: `nextion/lab_psu_nextion/spec.py` → `build.py` (resimler) + `gen_layout.py` (`nx_layout.h`). `main.c`'de `DEMO_MODEL 1` ile donanımsız denenebilir.
 
-## Mekanik
-OpenSCAD parametrik kasa, 256×256 tabla, PETG (~1.1 kg).
-- Gövde birleşimleri: **18 × M3×4.5 pirinç insert** (Robo90; `INSERT_D = 4.0`, 6 mm derin) — tava tırnakları 6, panel bossları 12. Panel/kapak vidaları M3×8.
-- **Rev F kasa:** USB braketi kalktı; ön panelde ekranın altında USB-PD soketi kesimi (çerçeve 91×43, kesim `USB_KESIM` 83×35 — ölçülecek, içten 2 mm'ye inceltilmiş geçme cebi). Ekran 8 mm yukarı (`EKRAN_Z = 80`), LAB PSU yazısı sol üste, MIC x −16 / z 30, alt vidalar x −119 / −22 / 85.
-- **Tava (03.12):** SMPS 160×97.7×30 solda, klemensler arkada; X −107…−9.3, Y 42…202. Alttan 4×M3×10 (montajda denendi: M3×8 SMPS'in çekme dişinde az kalıyor; M3×10 ≈5 mm girer = datasheet diş derinliği sınırı, istenirse başın altına M3 pul), Ø10×2 ped, delik deseni 78×32. ✓ Takıldı (04.12). Havalandırmalı yüzü sol duvara bakar → 15 mm boşluk + taban, ray ve kapak yarıkları.
-- Modüller **adaptör plakalarıyla montaj ızgarasına** bağlanır: 20.32 mm adım (8×2.54), Ø7×5 boss, Ø2.6 kılavuz, 66 boss. Kaburgalar 2×3 mm. Plakalar modül ölçüleri gelince basılacak; tava şimdi basılabilir (önce `test_parcasi`).
-- Yerleşim: CH1 sağ arka (fanın önü), CH2 sol arka, CH3 sağ ön, röle + Q11 sol ön, kontrol kartı ortada (**en fazla 90×70**), 5 V / 12 V buck sağ kenar, bariyer klemens SMPS klemenslerinin arkası.
-- Arka panelde **USB-C programlama portu** (`USBC_X = 30`, `USBC_Z = 60`, kesim 16×10, M3 delikleri 28 mm aralıklı; ölçülecek): 30 cm panel uzatma kablosu ESP32-S3'ün USB'sine. Arka panel etiketi "230V AC T3A".
-- Sap pivotu M5×25 + 2 somun (+ M5 pul). Acil stop deliği Ø16 (Drn958). Ön panelde MIC deliği Ø2.5 + arka yuva.
+## Mekanik (OpenSCAD parametrik, 256×256 tabla, PETG ~1.1 kg)
+- **Basılan ve takılan:** tava, U kapak, arka panel, **ön panel (08.12)**, sap (kollar + 2 parçalı boru), ayaklar (PLA + keçe), adaptör plakaları (CH1, CH2-M2, MP1584 ×2, GND bara, +24 V klemens).
+- **Bağlantılar:** **22 × M3×4.5 pirinç insert** (tava tırnakları 6, panel bossları 12, kontrol kartı plakası 4; `INSERT_D = 4.0`, 6 mm). Panel/kapak vidaları M3×8. SMPS alttan 4 × M3×10.
+- **Tava:** SMPS solda (X −107…−9.3, Y 42…202, klemensler arkada). Montaj ızgarası 20.32 mm adım (8 × 2.54), S1–S6 × R1–R10 + SMPS arkasında A1–A3; Ø7 × 5 boss, Ø2.6 kılavuz.
+- **Yerleşim:** CH1 S4/S6 × R8/R9 (sağ arka), CH2 M2 plaka (S2-R8, S1-R9), MP1584 5 V S6-R4/R5 ve 12 V S6-R6/R7, GND bara A1–A3 R10, +24 V klemens S1 R4–R7. Bekleyen: röle + Q11 kartı (sol ön ≈ 44 × 55), CH3 (sağ ön).
+- **Kontrol kartı (08.12):** 2 × 10×10 cm delikli plaket, iki katlı ara kat (x 16…116, y 77…177). `plaka_kontrol` S3/S5 × R4/R7'ye 4 × 42 mm metal aralayıcıyla; 1. kat z 60, 2. kat 4 × 25 mm erkek-dişi aralayıcıyla z 86.6 (köşe boss'larında insert). Alt kat analog/güç (MCP4725 ×3, LM358 ×2, Q1–Q5, CH2 ölçümü RS2 + U6 + U13), üst kat dijital (ESP32, AHT10, ön panel konnektörleri). Katlar arası 16 hat (2×8 IDC ya da header + 24 AWG).
+- **Ön panel (08.12, takıldı):** Nextion (kart merkezi x −70 / z 80, pencere 76.4 × 52, distans 3.9 mm — rezistif cama baskı yok), Drn958 acil stop (Ø16.3, x −4 / z 95), KY-040 enkoder (Ø7.2, arkada kare cep = dönme engeli, x −4 / z 52) + 3D baskı topuz Ø28 (D mil Ø6/4.5), DC180 OUT (Ø15.9, x 5 / z 18), 4 mm born jak büyük boy ×6 (Ø4.4; x 34/69/104, + z 80, − z 54; CH1'de 12 AWG halka pabuç), toggle ×3 (Ø12.2, z 32), IC-224 LED ×3 (Ø7.9, z 10, arkada Ø12.5 × 1 cep), INMP441 (Ø2.5, x −16 / z 30, 14.5 kare yuva), USB-PD UCC-316 (59.6 × 31, 2 × M3 72.9, x −72 / z 33).
+- **Arka panel (basıldı):** IEC PNF201-GFS kesim 30 × 49 R3 + 2 × M3 40 mm, CB1 D delik Ø10.6 / 10, USB-C programlama portu (yarıklı vida delikleri, 30 cm uzatma → ESP USB), fan Marxlow 6015 12 V (içeri üfler). Etiket "230V AC T3A".
+- Sap pivotu M5×25 + 2 somun (+ M5 pul), 24 dişli yıldız kilit (15° adım).
 
-## BOM — sepetlere göre (03.12.2026)
-Elde olan 31 kalem "Var"; kalan kalemlerin siparişi verildi (Direnc.net, Robotistan, Voltaj.net; üçünde de kargo ücretsiz). Durum dosyası: `lab_psu_bom_durum.json`.
-Sepetlere eklenenler: CH1 için 12 AWG silikon (2 çift), M5 pul, arka panel USB-C uzatma kablosu, Q11 TO-220 soğutucu, AC giriş için T3A gecikmeli seramik sigorta ×2, yedekler (INMP441, 20 mΩ, MCP4725, IRF540 ×4, PC817, 1.5KE68A, sigortalar…).
+## Kablo kesitleri
+- 12 AWG: CH1 çıkış + dönüş, SMPS → +24 V klemens / GND bara. 16 AWG: AC, modül girişleri, CH2/CH3 çıkış.
+- 24 AWG: sinyaller, bobinler, 5 V dalları; +5 V ana hat 24 AWG ×2. 0.7 mm dış çaplı ince tel 24 V güç için kullanılmaz (3V3 / 5 V dalları için olur).
+
+## BOM — durum (08.12.2026)
+Siparişler verildi (Direnc.net, Robotistan, Voltaj.net). Bekleyen: CH3 modülü, INMP441. Ön panel ve kontrol kartı için yeni alım yok (DC180, born jak, IC-224, 10×10 plaket, aralayıcılar, insertler elde). Durum: `bom/lab_psu_bom_durum.json`.
 INA139 SOT-23-5: adaptör stokta yok → ince telle plakete lehim.
 
 ## Dosyalar
-lab_psu_sema_revF.pdf · lab_psu_bom.html · lab_psu_fw (ESP-IDF) · lab_psu_nextion · lab_psu_kasa (OpenSCAD + STL) · 3d_onizleme_etkilesimli.html
-Çevrimiçi: 3B ön izleme https://claude.ai/artifact/S7obEwzM5RpAH8fY76Jg9U · tuval https://claude.ai/artifact/5NTnt4oQKzjYvHSEDJ9aMd
+**GitHub:** https://github.com/Akalinismet/esp32-lab-power-supply · yerel kopya `Lab-PSU-Project\lab-psu-repo\repo`.
+`donanim/sema/lab_psu_sema_revH.pdf` · `bom/lab_psu_bom.html` · `firmware/lab_psu_fw` (ESP-IDF) · `nextion/lab_psu_nextion` · `kasa/openscad/lab_psu_kasa.scad` + `kasa/stl` + `kasa/step` + `kasa/onizleme` · `belgeler/olcumler.md`.
 
 ## Açık işler
 1. Nextion HMI'yi kurup DEMO_MODEL ile test etmek
 2. MCP4725 / INA226 sürücüleri, kapalı döngü gerilim düzeltmesi
-3. Röle sırası, enkoder, koruma mantığı (OVP / KES gecikmesi / genel sınırlar, toplam ≈190 W), kalibrasyon ve NVS kaydı
-4. PCB'ye (KiCad) geçiş
-5. Kasa: USB-PD soketi gövdesi (`USB_KESIM`) ölçümü; modül ölçüleri gelince adaptör plakaları (CH1, CH2, CH3, buck'lar, bariyer klemens)
+3. OUT butonu + LED durum makinesi, röle sırası, enkoder, koruma mantığı (OVP / KES gecikmesi / genel sınırlar, toplam ≈190 W), kalibrasyon ve NVS kaydı
+4. Kontrol kartını (2 kat) lehimlemek, röle kartı ölçüleri ve plakası
+5. CH3 modülü gelince: ölçü + plaka, FB'de Vref ölçümü; INMP441 gelince yuva doğrulaması; topuz test baskısı
+6. PCB'ye (KiCad) geçiş

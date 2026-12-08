@@ -29,9 +29,11 @@
 | plaka_mp1584 | 2 | 20 × 28 × 5.7 | PETG | 5 V ve 12 V MP1584 için aynı plaka. Kart cebe köpük bantla. |
 | plaka_bara | 1 | 90 × 10 × 5.5 | PETG | Pirinç GND barası için yalıtım + dönmeyi önleyen kenar. |
 | plaka_klemens | 1 | 24 × 83 × 4.5 | PETG | +24 V sultan klemensi (10'luya kısaltılmış). Orta yarık + altta kayar somun kanalı. |
+| plaka_kontrol | 1 | 100 × 100 × 10 | PETG | 08.12: kontrol kartı taşıyıcısı (10×10 cm delikli plaket, 2 kat). Alt yüz tablada, destek yok. 4 köşe boss'una insert. |
+| topuz | 1 | Ø28 × 18 | PETG | 08.12: EC11 D mil (Ø6 / 4.5) topuzu, üst yüz tablada. Önce `topuz_test` (Ø12 × 8) ile mil oturuşunu dene; pay `TOPUZ_PAY` 0.15. |
 | tava | 1 | 250 × 246 × 32 | PETG / ASA | Taban tablada. Skirt/brim kapalı (tabla 256); köşe kalkmasına karşı slicer'da köşelere "mouse ear" disk ekle. |
 | kapak | 1 | 252.4 × 246 × 111.5 | PETG / ASA | Üst yüz tablada, destek gerekmez. |
-| on_panel | 1 | 250 × 130 × 4 | PETG / ASA | Ön yüz tablada; oyma yazılar tablaya bakar. İstersen yazıları renk değiştirerek doldur. |
+| on_panel | 1 | 250 × 130 × 7.9 | PETG / ASA | Ön yüz tablada; oyma yazılar tablaya bakar. 08.12: bütün parça ölçüleriyle, ✓ basıldı ve takıldı. |
 | arka_panel | 1 | 250 × 130 × 4 | PETG / ASA | Dış yüz tablada. |
 | sap_kolu | 2 | 138 × 34 × 7.2 | PETG, %60 dolgu | Dişler yukarıda. |
 | sap_boru_a | 1 | 157 × 20 × 15 | PETG, 6 duvar, %80–100 dolgu | Erkek geçmeli yarı. Düz yüz tablada, uzunlamasına yatık bas. |
@@ -40,28 +42,31 @@
 
 Öneri: 0.2 mm katman, 4 duvar, üst/alt 5 katman, %20–25 gyroid. **PLA kullanma** (SMPS ve CH1 soğutucusu 60–70 °C).
 
-## Ölçüp güncellemen gerekenler (parçalar elinde olunca)
+## Ölçü durumu (08.12.2026)
 
-| Parametre | Şu anki değer | Ne ölçülecek |
+| Parametre | Değer | Durum |
 |---|---|---|
-| `NEXTION_DELIK` | ±46.5 / ±23.5 | Nextion modülünün montaj delikleri (ekran merkezine göre) |
-| `EKRAN_PENCERE` | 74 × 50 | Görünür alan |
-| `BANANA_D` | 8.2 | Banana jak gövde çapı |
-| `IEC_KESIM` | 27.6 × 47.8 | Sigortalı-anahtarlı C14 modülün gövdesi (+0.3 pay) |
-| `SIGORTA_D` | 12.5 | CH1 20 A devre kesicinin dişli boynu |
-| `TOGGLE_D` | 12.2 | KN3C-101 boynu |
-| `MODULLER` | yerleşim planı | Modüller tavaya doğrudan değil, **adaptör plakalarıyla montaj ızgarasına** bağlanır → tavanın basılması için modül ölçüleri gerekmez. Plakalar ölçüler gelince ayrı basılır. |
-| `USB_KESIM` | 83 × 35 | USB-PD soketinin panel arkasına giren gövdesi (+0.3 pay); çerçeve 91×43 |
-| `USBC_KESIM` / `USBC_DELIK_ARALIK` | 16 × 10 / 28 | Arka panel USB-C uzatma kablosunun kalıplı gövdesi ve flanş delik aralığı (M3) |
-| `USB_TIRNAK_T` | 2.0 | Soket geçme tırnaklarının tuttuğu panel kalınlığı (içten cep) |
-| `SMPS_OLCU`, `SMPS_DELIKLER` | 97.7 × 160 × 30, 78 × 32 | ✓ Kesin (MT-200-24 datasheet + kumpas) |
+| `SMPS_OLCU`, `SMPS_DELIKLER` | 97.7 × 160 × 30, 78 × 32 | ✓ datasheet + kumpas, takıldı |
+| `NEXTION_PCB`, `NEXTION_DELIK` | 100.5 × 55, Ø3.3 merkezler 94.6 × 49.1 | ✓ ölçüldü |
+| `EKRAN_PENCERE`, `EKRAN_PENCERE_OFS` | 76.4 × 52, kart merkezinin 2.15 sağı | ✓ ölçüldü |
+| `ACIL_D` | 16.3 (M16×1) | ✓ datasheet |
+| `ENKODER_D`, `ENK_CEP` | 7.2, arkada 12.3 × 12.0 × 1.5 kare cep | ✓ KY-040 ölçüldü |
+| `OUT_D` | 15.9 (DC180) | ✓ |
+| `BANANA_D` | 4.4 (born jak, M4 saplama) | ✓ |
+| `TOGGLE_D`, `TOGGLE_Z` | 12.2, z 32 | ✓ (kol yönü dikey varsayıldı) |
+| `LED_D`, `LED_CEP` | 7.9, arkada Ø12.5 × 1 cep (IC-224) | ✓ |
+| `MIC_CERCEVE` | 14.5 kare yuva | internetten (Ø14 / 14 × 14 kart), modül gelince doğrula |
+| `USB_KESIM`, `USB_VIDA_ARALIK` | 59.6 × 31, 72.9 (UCC-316) | ✓ |
+| `IEC_*`, `SIGORTA_*` | PNF201-GFS, ST-1 D delik | ✓ datasheet, arka panel basıldı |
+| CH3 boost | 77 × 48 varsayım | modül gelince ölç |
+| Röle kartı | ≈ 44 × 55 varsayım | ölçülecek |
 
 ## Tava (03.12.2026 güncellemesi)
 
 - **SMPS (MT-200-24, 160 × 97.7 × 30):** sol tarafta, klemensler arkada (IEC tarafı). Konum X −107…−9.3, Y 42…202. Havalandırmalı yüzü sol duvara bakar → 15 mm hava boşluğu, tabanda 2 yarık, sol rayda 2 sıra yatay yarık, kapakta SMPS'in üstünde ve sol yanında yarıklar. Tabana 4 × Ø10 × 2 mm ped, Ø3.6 delik; SMPS'in yeri tabana 0.4 mm çerçeve olarak işlendi.
 - **Montaj ızgarası:** 20.32 mm adım (8 × 2.54 → delikli plaket delikleri tam denk gelir), Ø7 × 5 mm boss, Ø2.6 kılavuz. Sağ bölgede 6 × 10 = 60, SMPS klemenslerinin arkasında 6 boss (5 V / 12 V buck ve bariyer klemens için). Modül plakaları z = 8'de oturur.
 - **Kaburgalar:** 2 × 3 mm; ızgarayı ağ gibi bağlar, önde (Y 30) ve arkada (Y 240) boydan boya, SMPS'in sağında ve iki rayın dibinde boyuna. SMPS'in altında kaburga yok (SMPS'in kendisi tabanı vidalarla sertleştirir).
-- **Yerleşim planı:** CH1 sağ arka (fanın önü), CH2 sol arka, CH3 sağ ön, röle + Q11 kartı sol ön, kontrol kartı ortada (**en fazla 90 × 70**, 120 × 80 sığmaz), 5 V / 12 V buck sağ kenarda, bariyer klemens SMPS klemenslerinin arkasında.
+- **Yerleşim planı (08.12 güncel):** CH1 sağ arka (fanın önü), CH2 sol arka, CH3 sağ ön, röle + Q11 kartı sol ön, kontrol kartı MP1584'lerin üstünde iki katlı ara kat (aşağıda), 5 V / 12 V MP1584 sağ kenarda (S6), +24 V klemens S1 sütununda, GND pirinç bara SMPS klemenslerinin arkasında.
 - **Arka panel:** USB-C programlama portu CH2'nin üstünde kalsın diye Z 45 → 60'a çıktı.
 
 ### CH1 adaptör plakası (04.12.2026)
@@ -103,13 +108,36 @@
 - Görev değişimi: **pirinç bara = GND** (tek parça, yıldız noktası), **sultan klemens = +24 V** (köprülü, besleme ortadan 12 AWG kırmızı). GND'de seri temas dirençleri DAC enjeksiyonunda k kat büyüdüğü için (CH3'te 40 mV → 0.36 V) bara GND'ye ayrıldı.
 - Klemens: 12'li, 95 × 16.4 × 13.4, adım 7.7, aralarda Ø3 delikler. Yer için **10'luya kısaltılır** (her uçtan bir klemens; besleme ortada kalsın). S1 sütununda R4–R7 boyunca, köprü halkaları SMPS'e, çıkışlar ortaya bakar.
 - Plaka: ızgaraya S1-R4 ve S1-R7'den 2 × M3×6; klemens orta yarığa M3×10–12 + kanala kaydırılan somunlarla (2–3 adet yeter).
-- Kontrol kartı bu yüzden X 30…92'ye kaydı (≈ 62 × 70) — ya da MP1584'lerin üstünde ara kat.
+- Kontrol kartı MP1584'lerin üstünde ara kata alındı (aşağıda).
+
+### Ön panel (08.12.2026) — ✓ basıldı, parçalar takıldı
+
+- **Nextion NX4832K035:** kart 100.5 × 55 × 1.5, merkezi x −70 / z 80 (sol duvara 1.75 pay). Pencere 76.4 × 52, görünür alan kart merkezinin 2.15 mm sağında (konnektör sağda). 4 × Ø7 distans **3.9 mm** (cam 3.6 + 0.3 pay; rezistif dokunmatiğe baskı olmasın), Ø2.6 kör kılavuz (önde 1.2 et), M3 × 6. Kabloyu fişten hemen arkaya kıvır.
+- **Acil stop Drn958:** Ø16.3 (M16×1), x −4 / z 95; kafa Ø33 × 14, arkada 29.5. Sütun Nextion konnektörüne pay için −6 → −4.
+- **Enkoder (KY-040 kartlı EC11):** Ø7.2, x −4 / z 52. Arkada 12.3 × 12.0 × 1.5 kare cep = dönme engeli; panel orada 2.5 mm → somuna 4.3 mm diş. Kart vidasız, somun tutar. Header'a dupont takma (acil stop somununa değer): kabloyu pine lehimle, makaron, arkaya kıvır.
+- **Topuz:** `topuz.stl` Ø28 × 18, tırtıllı, etek Ø15 × 4 (somun + pul içine girer, panelle 1.8 mm boşluk).
+- **OUT (DC180 ışıklı yaylı):** Ø15.9, x 5 / z 18; LED dirençsiz → ESP IO48 → 220 Ω (şema Rev H).
+- **Born jak 4 mm büyük boy ×6:** Ø4.4 (M4 saplama), x 34 / 69 / 104, + z 80, − z 54. CH1: 12 AWG halka pabuç iki somun arasına.
+- **Toggle ×3:** Ø12.2, z 32 (gövde 28.8 dikey, z 17.6…46.4). **IC-224 LED ×3:** Ø7.9, z 10, arkada Ø12.5 × 1 cep.
+- **INMP441:** Ø2.5 delik x −16 / z 30, arkada 14.5 kare yuva × 3 (delikli yüz panele, köpük conta).
+- **USB-PD UCC-316:** kesim 59.6 × 31 R2, 2 × M3 72.9 aralık, x −72 / z 33.
+
+### Kontrol kartı ara katı (08.12.2026)
+
+- **2 × 10×10 cm delikli plaket**, MP1584'ler ve +24 V klemensin üstünde: x 16…116, y 77…177 (CH1 y 178.6'dan önce biter, klemens vidaları ~4 mm solda açıkta).
+- **Taşıyıcı plaka `plaka_kontrol`:** 100 × 100 × 10 (3 mm kafes + 4 mm kaburga + 7 mm boss). Tava ızgarasında **S3/S5 × R4/R7** noktalarına 4 × **42 mm** metal aralayıcı (S2 klemens plakasına değdiği için S3). Plaka aralayıcılara üstten M3 × 6.
+- **1. kat** pertinaks alt yüzü z 60; kaburga ile pertinaks arası 3 mm (alt lehimler değmez). 6 delik Ø3.2: köşeler (4, 4) / (96, 4) / (4, 96) / (96, 96) + ön ve arka kenar ortası (50, 4) / (50, 96).
+- **2. kat:** 4 köşede **25 mm M3 erkek-dişi** aralayıcı; erkek uç 1. kat deliğinden plakadaki **pirinç insert'e** (köşe boss'ları Ø8.5, insert Ø4.0 × 6). 2. kat z 86.6…88.2, üstünde ≈ 33 mm (kapak kaburgası z 121).
+- **Bölüşüm:** alt kat analog / güç (3 × MCP4725, 2 × LM358, Q1–Q5, CH2 ölçümü RS2 + U6 + U13, modül çıkışları); üst kat dijital (ESP32-S3, AHT10, ön panel konnektörleri, I2C → U5/U7/U8, NTC). Katlar arası 16 hat (2×8 IDC ya da header + 24 AWG): 5V, 3V3, GND ×2, SDA0/SCL0, SDA1/SCL1, ISET2/3, RLY1–3, FAN, BUZZER, RLY_GND.
+- Montaj: klemens ve MP1584 kablolarını bağla + MP1584'leri ayarla → aralayıcılar → plaka → 1. kat → 25 mm aralayıcılar → 2. kat. Kabloları kartı kaldıracak kadar uzun bırak.
 
 ## Bağlantı elemanları
 
 | Parça | Adet | Nerede |
 |---|---|---|
-| M3×4.5 pirinç insert (Robo90, Ø4.0 delik, 6 mm derin) | 18 | tava tırnakları 6, panel bossları 12 — havya ile göm (≈220 °C) |
+| M3×4.5 pirinç insert (Robo90, Ø4.0 delik, 6 mm derin) | 22 | tava tırnakları 6, panel bossları 12, kontrol kartı plakası köşeleri 4 — havya ile göm (≈220 °C) |
+| M3 metal aralayıcı 42 mm + 25 mm erkek-dişi | 4 + 4 | kontrol kartı: tava → plaka, 1. kat → 2. kat |
+| M3 × 6 YSB vida | 4 + 4 + 4 | Nextion → distans, plaka → aralayıcı, 2. kat → aralayıcı |
 | M3 × 8 YSB vida + M3 somun (USB-C) | 20 + 2 | paneller (12) + kapak yanları (6) insertlere; sap pimi (2) |
 | M3 × 10 YSB vida (+ isteğe bağlı M3 pul) | 4 | SMPS, alttan pedlerden. 5 mm plastikten sonra ≈5 mm girer (datasheet diş derinliği 5 mm). M3×8 çekme dişte az kalıyor (montajda denendi). |
 | M3 × 8 YSB vida | ≈ 30 | adaptör plakaları → ızgara boss'ları (Ø2.6 kılavuz, doğrudan plastiğe) |
@@ -120,9 +148,9 @@
 
 ## Montaj sırası
 
-1. 18 insert'i havya ile göm: ucu insert'e oturt, kendi ağırlığıyla yüzeyle aynı seviyeye inene kadar bekle (düz bastırma, eğme). Modül distanslarındaki Ø2.6 delikleri M3 vidayla bir kez açıp kapatarak diş aç.
+1. 22 insert'i havya ile göm: ucu insert'e oturt, kendi ağırlığıyla yüzeyle aynı seviyeye inene kadar bekle (düz bastırma, eğme). Modül distanslarındaki Ø2.6 delikleri M3 vidayla bir kez açıp kapatarak diş aç.
 2. SMPS'yi klemensleri arkaya bakacak şekilde tabandaki çerçeve izine oturt, alttan 4 × M3×10 ile vidala. Modülleri adaptör plakalarına, plakaları ızgaraya vidala.
-3. Ön panel: Nextion, Drn958 acil stop (Ø16), INMP441 mikrofon (arka yuvaya köpük + modül, sıcak silikonla sabitle), enkoder, OUT, banana jaklar, toggle'lar; USB-PD soketi önden kesime bastırılır (tırnaklar oturur).
+3. Ön panel: Nextion (3.9 mm distanslara M3 × 6, cama baskı yok), Drn958 acil stop, INMP441 (arka yuvaya köpük + modül), KY-040 enkoder (kare cebe, M7 somun), topuz, DC180 OUT, born jaklar, toggle'lar, IC-224 LED soketleri; USB-PD soketi önden kesime, 2 × M3.
 4. Arka panel: IEC soket (tırnaklar 1.8 mm'ye inceltilmiş cebe oturur), fan, CH1 devre kesici, USB-C programlama portu (flanş dışta, 2 × M3×8 + somun içte).
 5. Panelleri tavaya vidala, kablolamayı bitir.
 6. Kapağı üstten geçir; yanlardan tava tırnaklarına, önden/arkadan panellere vidala.

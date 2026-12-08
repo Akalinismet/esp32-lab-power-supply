@@ -2,7 +2,7 @@
 
 Tavadaki delik ve konumlar bu ölçülerle güncellenecek. Birim: mm.
 
-**Durum (08.12.2026):** tava, kapak, arka panel, sap, ayaklar basıldı · SMPS, CH1, CH2 (M2 plaka), MP1584 ×2, GND bara, +24 V klemens tavaya takıldı · **ön panel bütün parça ölçüleriyle tamamlandı** (INMP441 internetten, modül gelince doğrulanacak). Izgara sayımı: ön panel önde, SMPS'in sağındaki ana ızgara S1–S6 (soldan sağa) × R1–R10 (önden arkaya); SMPS'in arkasındaki küçük ızgara A1–A3 (sağdan sola, R9 ve R10 hizasında). Yerleşim resmi: `adaptor_plakalari/tava_plaka_yerlesimi.png`.
+**Durum (08.12.2026, şema Rev H):** tava, kapak, arka panel, ön panel, sap, ayaklar basıldı · SMPS, CH1, CH2 (M2 plaka), MP1584 ×2, GND bara, +24 V klemens tavaya takıldı · **ön panel basıldı, eldeki parçalar takıldı ✓ (08.12)** (INMP441 internetten, modül gelince doğrulanacak) · kontrol kartı ara katı tasarlandı (`plaka_kontrol`, **100 × 100 pertinaks** x 16…116 / y 77…177 / alt yüz z 60; 42 mm metal aralayıcı ×4, S3/S5 × R4/R7; pertinaksa 6 × Ø3.2: köşeler 4 mm içeride + ön/arka kenar ortası). **İki katlı istif:** 2. kat 100 × 100 pertinaks, köşelerde 4 × M3 erkek-dişi 25 mm aralayıcı (plakanın 4 köşe boss'unda M3 insert; 2. kat z 86.6…88.2, üstünde ≈ 33 mm). Alt kat analog/güç (MCP4725 ×3, LM358 ×2, Q1–Q5, CH2 ölçümü, modül çıkışları), üst kat dijital (ESP32, AHT10, ön panel konnektörleri, I2C → U5/U7/U8); katlar arası 2×8 IDC (5V, 3V3, GND×2, SDA0/SCL0, SDA1/SCL1, ISET2/3, RLY1–3, FAN, BUZZER, RLY_GND). Izgara sayımı: ön panel önde, SMPS'in sağındaki ana ızgara S1–S6 (soldan sağa) × R1–R10 (önden arkaya); SMPS'in arkasındaki küçük ızgara A1–A3 (sağdan sola, R9 ve R10 hizasında). Yerleşim resmi: `adaptor_plakalari/tava_plaka_yerlesimi.png`.
 
 ## 1. SMPS – Mervesan MT-200-24 (03.12.2026, İsmet) ✓ kesin, datasheet ile doğrulandı · ✓ tavaya takıldı (04.12.2026)
 
@@ -110,7 +110,7 @@ Tavadaki delik ve konumlar bu ölçülerle güncellenecek. Birim: mm.
 - Yeri: SMPS klemenslerinin arkasında, X −96,6…−13,1, Y ≈ 229; SMPS V− klemensine en kısa yol.
 - **+24 V dağıtımı:** 12'li sultan klemens 10'a kesildi (≈80 mm, köprülü, besleme ortadan 12 AWG), `plaka_klemens` ile S1 R4–R7'de. ✓ takıldı.
 
-## 6. Ön panel parçaları (08.12.2026, İsmet + fotoğraflar) → `on_panel_baski/on_panel.stl` (250 × 130, 4 mm; ön yüz tablada)
+## 6. Ön panel parçaları (08.12.2026, İsmet + fotoğraflar) → `on_panel_baski/on_panel.stl` (250 × 130, 4 mm; ön yüz tablada) · ✓ basıldı, parçalar sorunsuz oturdu (08.12)
 
 Koordinat: önden bakış, x panel ortası 0 (sol −), z panel altı 0.
 
@@ -132,5 +132,5 @@ Koordinat: önden bakış, x panel ortası 0 (sol −), z panel altı 0.
 - INMP441 gelince ölçü doğrulaması (yuva 14,5 kare).
 - Topuz test baskısı → mil payı (0,15) ve D ölçüsü teyidi.
 - Toggle kol yönünün teyidi (uzun kenar dikey mi).
-- Kontrol kartı (zemin 62 × 70 ya da MP1584 üstünde ara kat) ve röle kartı (≈44 × 55) plaket ölçüleri ve plakaları.
+- Röle kartı (≈44 × 55) ölçüleri ve plakası. Kontrol kartı için 4 ek M3 insert + 4 × 25 mm erkek-dişi aralayıcı.
 - CH3 boost gelince plaka (ön sağ; toggle arkası ≈40 → plaka Y ≥ 42).
