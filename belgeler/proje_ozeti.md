@@ -55,6 +55,7 @@ Sayfalar: 0 main · 1 kanal · 2 grafik · 3 koruma · 4 sistem · 5 kp (tuş ta
 HMI'de yalnız 8 sayfa + 8 arka plan resmi + 6 font (iso-8859-9; Inter 12/16, Consolas 16/24/32/48) + grafik sayfasında **tek dalga formu** (s0, id 1).
 Program.s: `baud=115200`, `sendxy=1`. ESP tüm değişken yazıları `xstr`, çubukları `fill` ile çizer; dokunma koordinatları `nx_layout.h` bölgeleriyle eşlenir.
 Kaynak: `nextion/lab_psu_nextion/spec.py` → `build.py` (resimler) + `gen_layout.py` (`nx_layout.h`). `main.c`'de `DEMO_MODEL 1` ile donanımsız denenebilir.
+**09.12: HMI metinden üretiliyor (nxwright, Apache 2.0):** kaynak `nextion/hmi/` (app.toml, program.nx, pages/*.page.toml, fonts/*.zi, pictures/) → `nxwright build hmi lab_psu.HMI` / `nxwright compile hmi lab_psu.tft --download` (Nextion Editor 1.68.2 firmware'i; bulut ortamında nextion.tech'e erişim yok, TFT Windows'ta derlenir). Ekran yönü 90° (ters çıkarsa `nxwright device hmi --rotation 270`). S12 = Inter 13 px (12'de büyük Türkçe harflerin noktaları kırpılıyordu), M fontları DejaVu Sans Mono Bold (Consolas yerine). Simülatörde 8 sayfa + xstr / waveform doğrulandı (`nextion/hmi_onizleme.png`).
 
 ## Mekanik (OpenSCAD parametrik, 256×256 tabla, PETG ~1.1 kg)
 - **Basılan ve takılan:** tava, U kapak, arka panel, **ön panel (08.12)**, sap (kollar + 2 parçalı boru), ayaklar (PLA + keçe), adaptör plakaları (CH1, CH2-M2, MP1584 ×2, GND bara, +24 V klemens).
@@ -79,7 +80,7 @@ INA139 SOT-23-5: adaptör stokta yok → ince telle plakete lehim.
 `donanim/sema/lab_psu_sema_revH.pdf` · `bom/lab_psu_bom.html` · `firmware/lab_psu_fw` (ESP-IDF) · `nextion/lab_psu_nextion` · `kasa/openscad/lab_psu_kasa.scad` + `kasa/stl` + `kasa/step` + `kasa/onizleme` · `belgeler/olcumler.md`.
 
 ## Açık işler
-1. Nextion HMI'yi kurup DEMO_MODEL ile test etmek
+1. `lab_psu.HMI`'den TFT derleyip (Nextion Editor ya da `nxwright compile`) ekrana yüklemek, DEMO_MODEL ile test etmek
 2. MCP4725 / INA226 sürücüleri, kapalı döngü gerilim düzeltmesi
 3. OUT butonu + LED durum makinesi, röle sırası, enkoder, koruma mantığı (OVP / KES gecikmesi / genel sınırlar, toplam ≈190 W), kalibrasyon ve NVS kaydı
 4. Kontrol kartını (2 kat) lehimlemek, röle kartı ölçüleri ve plakası

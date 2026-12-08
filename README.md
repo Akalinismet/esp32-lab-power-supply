@@ -31,11 +31,12 @@ Kontrol kartı: iki katlı 10×10 cm delikli plaket (alt kat analog/güç, üst 
 | `kasa/step/` | Aynı parçaların STEP'leri |
 | `kasa/onizleme/` | Ön gösterim, yerleşim, kontrol kartı istifi, insert yerleri, ön panel |
 | `firmware/` | ESP-IDF firmware (esp-sr 2.x) |
-| `nextion/` | Nextion HMI kaynak / üreteç |
+| `nextion/` | Nextion HMI: `hmi/` metin kaynağı ([nxwright](https://github.com/nixiewright/nxwright)), `lab_psu.HMI`, derlenmiş `lab_psu.tft` (SD karta kopyala), tasarım üreteci `lab_psu_nextion/` |
 | `bom/` | Malzeme listesi (HTML) + durum dosyası |
 | `belgeler/` | Proje özeti, kumpas ölçüleri |
 
 ## Durum (08.12.2026)
 Basıldı ve takıldı: tava, U kapak, ön panel (bütün parçalar), arka panel, sap, ayaklar, adaptör plakaları (CH1, CH2-M2, MP1584 ×2, GND bara, +24 V klemens).
 Hazır, basılacak: kontrol kartı taşıyıcı plakası (`plaka_kontrol`), topuz.
+Nextion: HMI metinden üretiliyor, TFT derlendi ve doğrulandı (09.12).
 Bekleyen: kontrol kartı ve röle kartı lehimi, CH3 modülü, INMP441, firmware sürücüleri (MCP4725, INA226, OUT/röle sırası) ve kalibrasyon, KiCad PCB.

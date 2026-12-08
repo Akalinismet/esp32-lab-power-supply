@@ -124,6 +124,7 @@
 
 ### Kontrol kartı ara katı (08.12.2026)
 
+- Yerleşim resmi: `kasa/onizleme/tava_kontrol_karti_yeri.png`.
 - **2 × 10×10 cm delikli plaket**, MP1584'ler ve +24 V klemensin üstünde: x 16…116, y 77…177 (CH1 y 178.6'dan önce biter, klemens vidaları ~4 mm solda açıkta).
 - **Taşıyıcı plaka `plaka_kontrol`:** 100 × 100 × 10 (3 mm kafes + 4 mm kaburga + 7 mm boss). Tava ızgarasında **S3/S5 × R4/R7** noktalarına 4 × **42 mm** metal aralayıcı (S2 klemens plakasına değdiği için S3). Plaka aralayıcılara üstten M3 × 6.
 - **1. kat** pertinaks alt yüzü z 60; kaburga ile pertinaks arası 3 mm (alt lehimler değmez). 6 delik Ø3.2: köşeler (4, 4) / (96, 4) / (4, 96) / (96, 96) + ön ve arka kenar ortası (50, 4) / (50, 96).

@@ -1,0 +1,25 @@
+[page]
+name = "grafik"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+sta = 2
+pic = "2_grafik"
+
+[[component]]
+name = "s0"
+type = "waveform"
+x = 35
+y = 49
+w = 408
+h = 178
+ch = 3
+bco = 4292
+gdc = 6438
+gdw = 68
+gdh = 59
+pco0 = 20062
+pco1 = 59262
+pco2 = 64744

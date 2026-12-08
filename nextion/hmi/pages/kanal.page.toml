@@ -1,0 +1,9 @@
+[page]
+name = "kanal"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+sta = 2
+pic = "1_kanal"
