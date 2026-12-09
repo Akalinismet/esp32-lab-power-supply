@@ -1,500 +1,500 @@
 [
-  {
-    "p": "Mikrodenetleyici",
-    "u": "https://www.voltaj.net/esp32-s3-devkitc-1-n16r8-wifi-ve-bluetooth-gelistirme-karti-pmu4619",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Dokunmatik ekran",
-    "u": "https://www.robotistan.com/35-inch-nextion-hmi-dokunmatik-tft-lcd-ekran-8-port-gpio-32mb-dahili-hafiza",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Ana güç kaynağı",
-    "u": "https://www.direnc.net/24v-8a-metal-switch-mod-adaptor",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "CH1 güç modülü",
-    "u": "https://www.robocombo.com/300w-20a-dcdc-ayarlanabilir-voltaj-dusurucu-modul-2987",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "CH2 güç modülü",
-    "u": "https://www.voltaj.net/dc-dc-ayarli-voltaj-yukseltici-dusurucu-karti-lm2577-lm2596-pmu57011",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "CH3 güç modülü",
-    "u": "https://www.voltaj.net/400w-15a-10-60v-dc-dc-step-up-voltaj-yukseltici-boost-modulu-pmu1103",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "USB şarj soketi",
-    "u": "https://www.voltaj.net/12-24v-pd30-type-c-5v-1a-usb-5v-21a-usb-sarj-soketi",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Programlama portu (arka panel)",
-    "u": "https://www.voltaj.net/usb-type-c-20-erkek-disi-panel-montaj-uzatma-kablosu-30cm",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Akım/gerilim ölçümü",
-    "u": "https://www.robotistan.com/ina226-i2c-akim-sensoru",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Shunt – CH2, CH3",
-    "u": "https://www.direnc.net/20mr-2512-sont-direnc",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Shunt – CH1 (×3 paralel) + giriş (×2 paralel)",
-    "u": "https://www.direnc.net/5mr-type-c-sont-direnc-9",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "INA226 VBUS koruması – CH3",
-    "u": "https://www.direnc.net/39v-12w-zener-diyot",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Ortam sıcaklık/nem",
-    "u": "https://www.direnc.net/aht10-dijital-sicaklik-ve-nem-sensoru1",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "NTC termistör",
-    "u": "https://www.direnc.net/10k-7mm-ntc-kablolu-termistor",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "DAC",
-    "u": "https://www.voltaj.net/mcp4725-i2c-haberlesmeli-dac-breakout-modulu-pmu4601",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Akım ölçüm yükselteci",
-    "u": "https://www.direnc.net/ina139na-smd-enstrumantasyon-yukselteci-entegresi-sot23",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Op-amp",
-    "u": "https://www.direnc.net/lm358-single-supply-dual-operational-amplifiers",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "IC soketi",
-    "u": "https://www.direnc.net/8-li-entegre-soketi-x",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Sinyal diyodu",
-    "u": "https://www.direnc.net/1n4148-diyot-mic",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "PWM filtre kondansatörü",
-    "u": "https://www.direnc.net/1uf-63v-polyster-1",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Çok turlu trimpot",
-    "u": "https://www.robotistan.com/10k-cok-turlu-trimpot-dik-3296w-1-103",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "CH1 rölesi",
-    "u": "https://www.direnc.net/jqx-15f-t90-1h-24vdc-24v-30a-5-pin-role",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "CH2 çıkış rölesi",
-    "u": "https://www.direnc.net/5v-minyon-spot-role-tianbo--5v-10a",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Röle / buzzer / fan sürücü",
-    "u": "https://www.direnc.net/bc337-40ta-transistor-npn-tht-to92",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "CH3 çıkış anahtarı",
-    "u": "https://www.voltaj.net/irf540-28a-100v-mosfet-to-220-mosfet-pmu240",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Q11 soğutucusu",
-    "u": "https://www.voltaj.net/to220-aluminyum-sogutucu-heatsink-15x10x20mm",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Q11 kapı sürücü",
-    "u": "https://www.voltaj.net/pc817-dip-4-transistor-cikisli-optokuplor-entegresi-pmu911",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Flyback + ESP besleme diyodu",
-    "u": "https://www.direnc.net/1n5819-1a-40v-schottky-rectifier-mic",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "TVS – CH1",
-    "u": "https://www.direnc.net/p6ke33a",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "TVS – CH2",
-    "u": "https://www.direnc.net/p6ke39ca-do-15-371v-600w-tvs-diyot",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "TVS – CH3",
-    "u": "https://www.voltaj.net/1-5ke68a-transil-diyot-pmu66507",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "CH1 sigortası",
-    "u": "https://www.robotistan.com/resetlenebilir-devre-kesici-20a-guc-sigortasi",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Ana kesme anahtarı (kanal başına)",
-    "u": "https://www.robotistan.com/agir-hizmet-toggle-anahtar-3p-spdt-onon",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Cam sigorta 5 A",
-    "u": "https://www.direnc.net/5a-ufak-cam-sigorta-20mm",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Cam sigorta 2 A",
-    "u": "https://www.direnc.net/2a-ufak-cam-sigorta-20mm",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "AC giriş sigortası",
-    "u": "https://www.voltaj.net/3a-5x20mm-gecikmeli-seramik-sigorta-pmu66243",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Cam sigorta 10 A",
-    "u": "https://www.direnc.net/10a-ufak-cam-sigorta-20mm",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Sigorta yuvası",
-    "u": "https://www.direnc.net/5x20-kablolu-sigorta-yuvasi",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Acil durdurma",
-    "u": "https://www.direnc.net/drn858-16mm-acil-stop-dugmesi-kafa-37mm",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Step-down (fan)",
-    "u": "https://www.direnc.net/mp1584en-3a-dc-dc-mini-voltaj-dusurucu-modul",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Step-down (lojik)",
-    "u": "https://www.direnc.net/mp1584en-3a-dc-dc-mini-voltaj-dusurucu-modul",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Elektrolitik kondansatör",
-    "u": "https://www.direnc.net/470uf35v",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Elektrolitik kondansatör",
-    "u": "https://www.direnc.net/100uf-35v",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Elektrolitik kondansatör",
-    "u": "https://www.direnc.net/10uf50v",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Seramik kondansatör",
-    "u": "https://www.direnc.net/100nf-63v-seramik",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Seramik kondansatör",
-    "u": "https://www.direnc.net/10nf-63v-seramik",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Ani akım sınırlayıcı",
-    "u": "https://www.direnc.net/20r-11mm-ntc-termistor",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "AC giriş soketi",
-    "u": "https://www.direnc.net/power-giris-sigortali-anahtarli-pano-tip",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Şebeke kablosu",
-    "u": "https://www.direnc.net/power-kablosu--1",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Yıldız toprak noktası",
-    "u": "https://www.direnc.net/6li-bariyer-klemens",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Döner enkoder",
-    "u": "https://www.robotistan.com/rotary-encoder-ec11-1b-18t",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Enkoder düğmesi",
-    "u": "https://www.robotistan.com/kn-a03-potansiyometre-basligi",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "OUT butonu",
-    "u": "https://www.robotistan.com/16mm-plastic-led-anlik-basmali-buton-yesil",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Mikrofon (sesli komut)",
-    "u": "https://www.direnc.net/inmp441-mems-i2s-cok-yonlu-mikrofon-modulu",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Buzzer",
-    "u": "https://www.direnc.net/12mm-aktif-buzzer-5v-12v-devreli",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Fan",
-    "u": "https://www.robotistan.com/sogutma-fani-6015-12v",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Direnç paketi",
-    "u": "https://www.direnc.net/1/4w-metal-film-direnc-paketi-600-adet",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Yalıtım bandı",
-    "u": "https://www.direnc.net/kapton-bant-5mmx30mt",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Güç kablosu",
-    "u": "https://www.robotistan.com/16-awg-1-metre-siyah-ve-kirmizi-silikon-kablo",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Güç kablosu – CH1",
-    "u": "https://www.robotistan.com/12-awg-1-metre-siyah-ve-kirmizi-silikon-kablo",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Sinyal kablosu",
-    "u": "https://www.robotistan.com/cok-damar-montaj-kablosu-24awg-20m-kirmizi",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Sinyal kablosu",
-    "u": "https://www.robotistan.com/cok-damar-montaj-kablosu-24awg-20m-siyah",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Çıkış klemensi – kırmızı",
-    "u": "https://www.direnc.net/banana-jak-kirmizi",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Çıkış klemensi – siyah",
-    "u": "https://www.direnc.net/banana-jak-siyah",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Klemens",
-    "u": "https://www.robotistan.com/kf2edgv-508-2p",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "JST-XH konnektör",
-    "u": "https://www.robotistan.com/jstxh-254mm-duz-2pin-konnektor",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Erkek header",
-    "u": "https://www.robotistan.com/1x40-180-12mm",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Dişi header",
-    "u": "https://www.robotistan.com/10-pin-disi-header",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Kablo yüksüğü",
-    "u": "https://www.direnc.net/izoleli-kablo-yuksugu-kirmizi-50-adet",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Makaron",
-    "u": "https://www.direnc.net/24mm-isi-ile-daralan-makaron",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Makaron",
-    "u": "https://www.direnc.net/32mm-isi-ile-daralan-makaron",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Delikli plaket",
-    "u": "https://www.direnc.net/12x12-delikli-plaket",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Distans",
-    "u": "https://www.direnc.net/5mm-disi-erkek-metal-distans-vida-boyu-6mm-m3",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "Kasa filamenti",
-    "u": "https://www.direnc.net/gri-petg-filament-175mm-1kg",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "M3 × 6 YSB vida",
-    "u": "https://www.voltaj.net/m3x6mm-ysb-vida-din7985-yildiz-silindir-basli-civata-pmu4685",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "Pirinç insert somun",
-    "u": "https://www.robo90.com/m3x45mm-pirinc-insert-somun-3d-baski-uyumlu",
-    "h": true,
-    "o": false
-  },
-  {
-    "p": "M3 × 8 YSB vida",
-    "u": "https://www.voltaj.net/m3x8mm-ysb-vida-din7985-yildiz-silindir-basli-civata-pmu4686",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "M3 × 12 YSB vida",
-    "u": "https://www.robotistan.com/m3-12mm-ysb-yildiz-silindirik-bas-metrik-vida-10-adet",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "M3 × 20 YSB vida",
-    "u": "https://www.robotistan.com/m3-20mm-ysb-yildiz-silindirik-bas-metrik-vida-10-adet",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "M3 somun",
-    "u": "https://www.voltaj.net/m3-altikose-beyaz-celik-somun-din934-pmu4678",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "M5 × 25 cıvata",
-    "u": "https://www.robotistan.com/m5-25mm-yildiz-basli-civata",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "M5 somun",
-    "u": "https://www.robotistan.com/m5-somun",
-    "h": false,
-    "o": true
-  },
-  {
-    "p": "M5 pul",
-    "u": "https://www.robotistan.com/m5-pul",
-    "h": false,
-    "o": true
-  }
+ {
+  "p": "Mikrodenetleyici",
+  "u": "https://www.voltaj.net/esp32-s3-devkitc-1-n16r8-wifi-ve-bluetooth-gelistirme-karti-pmu4619",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Dokunmatik ekran",
+  "u": "https://www.robotistan.com/35-inch-nextion-hmi-dokunmatik-tft-lcd-ekran-8-port-gpio-32mb-dahili-hafiza",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Ana güç kaynağı",
+  "u": "https://www.direnc.net/24v-8a-metal-switch-mod-adaptor",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "CH1 güç modülü",
+  "u": "https://www.robocombo.com/300w-20a-dcdc-ayarlanabilir-voltaj-dusurucu-modul-2987",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "CH2 güç modülü",
+  "u": "https://www.voltaj.net/dc-dc-ayarli-voltaj-yukseltici-dusurucu-karti-lm2577-lm2596-pmu57011",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "CH3 güç modülü",
+  "u": "https://www.voltaj.net/400w-15a-10-60v-dc-dc-step-up-voltaj-yukseltici-boost-modulu-pmu1103",
+  "h": false,
+  "o": true
+ },
+ {
+  "p": "USB şarj soketi",
+  "u": "https://www.voltaj.net/12-24v-pd30-type-c-5v-1a-usb-5v-21a-usb-sarj-soketi",
+  "h": false,
+  "o": true
+ },
+ {
+  "p": "Programlama portu (arka panel)",
+  "u": "https://www.voltaj.net/usb-type-c-20-erkek-disi-panel-montaj-uzatma-kablosu-30cm",
+  "h": false,
+  "o": true
+ },
+ {
+  "p": "Akım/gerilim ölçümü",
+  "u": "https://www.robotistan.com/ina226-i2c-akim-sensoru",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Shunt – CH2, CH3",
+  "u": "https://www.direnc.net/20mr-2512-sont-direnc",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Shunt – CH1 (×3 paralel) + giriş (×2 paralel)",
+  "u": "https://www.direnc.net/5mr-type-c-sont-direnc-9",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "INA226 VBUS koruması – CH3",
+  "u": "https://www.direnc.net/39v-12w-zener-diyot",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Ortam sıcaklık/nem",
+  "u": "https://www.direnc.net/aht10-dijital-sicaklik-ve-nem-sensoru1",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "NTC termistör",
+  "u": "https://www.direnc.net/10k-7mm-ntc-kablolu-termistor",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "DAC",
+  "u": "https://www.voltaj.net/mcp4725-i2c-haberlesmeli-dac-breakout-modulu-pmu4601",
+  "h": false,
+  "o": true
+ },
+ {
+  "p": "Akım ölçüm yükselteci",
+  "u": "https://www.direnc.net/ina139na-smd-enstrumantasyon-yukselteci-entegresi-sot23",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Op-amp",
+  "u": "https://www.direnc.net/lm358-single-supply-dual-operational-amplifiers",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "IC soketi",
+  "u": "https://www.direnc.net/8-li-entegre-soketi-x",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Sinyal diyodu",
+  "u": "https://www.direnc.net/1n4148-diyot-mic",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "PWM filtre kondansatörü",
+  "u": "https://www.direnc.net/1uf-63v-polyster-1",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Çok turlu trimpot",
+  "u": "https://www.robotistan.com/10k-cok-turlu-trimpot-dik-3296w-1-103",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "CH1 rölesi",
+  "u": "https://www.direnc.net/jqx-15f-t90-1h-24vdc-24v-30a-5-pin-role",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "CH2 çıkış rölesi",
+  "u": "https://www.direnc.net/5v-minyon-spot-role-tianbo--5v-10a",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Röle / buzzer / fan sürücü",
+  "u": "https://www.direnc.net/bc337-40ta-transistor-npn-tht-to92",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "CH3 çıkış anahtarı",
+  "u": "https://www.voltaj.net/irf540-28a-100v-mosfet-to-220-mosfet-pmu240",
+  "h": false,
+  "o": true
+ },
+ {
+  "p": "Q11 soğutucusu",
+  "u": "https://www.voltaj.net/to220-aluminyum-sogutucu-heatsink-15x10x20mm",
+  "h": false,
+  "o": true
+ },
+ {
+  "p": "Q11 kapı sürücü",
+  "u": "https://www.voltaj.net/pc817-dip-4-transistor-cikisli-optokuplor-entegresi-pmu911",
+  "h": false,
+  "o": true
+ },
+ {
+  "p": "Flyback + ESP besleme diyodu",
+  "u": "https://www.direnc.net/1n5819-1a-40v-schottky-rectifier-mic",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "TVS – CH1",
+  "u": "https://www.direnc.net/p6ke33a",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "TVS – CH2",
+  "u": "https://www.direnc.net/p6ke39ca-do-15-371v-600w-tvs-diyot",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "TVS – CH3",
+  "u": "https://www.voltaj.net/1-5ke68a-transil-diyot-pmu66507",
+  "h": false,
+  "o": true
+ },
+ {
+  "p": "CH1 sigortası",
+  "u": "https://www.robotistan.com/resetlenebilir-devre-kesici-20a-guc-sigortasi",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Ana kesme anahtarı (kanal başına)",
+  "u": "https://www.robotistan.com/agir-hizmet-toggle-anahtar-3p-spdt-onon",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Cam sigorta 5 A",
+  "u": "https://www.direnc.net/5a-ufak-cam-sigorta-20mm",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Cam sigorta 2 A",
+  "u": "https://www.direnc.net/2a-ufak-cam-sigorta-20mm",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "AC giriş sigortası",
+  "u": "https://www.voltaj.net/3a-5x20mm-gecikmeli-seramik-sigorta-pmu66243",
+  "h": false,
+  "o": true
+ },
+ {
+  "p": "Cam sigorta 10 A",
+  "u": "https://www.direnc.net/10a-ufak-cam-sigorta-20mm",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Sigorta yuvası",
+  "u": "https://www.direnc.net/5x20-kablolu-sigorta-yuvasi",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Acil durdurma",
+  "u": "https://www.direnc.net/drn858-16mm-acil-stop-dugmesi-kafa-37mm",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Step-down (fan)",
+  "u": "https://www.direnc.net/mp1584en-3a-dc-dc-mini-voltaj-dusurucu-modul",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Step-down (lojik)",
+  "u": "https://www.direnc.net/mp1584en-3a-dc-dc-mini-voltaj-dusurucu-modul",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Elektrolitik kondansatör",
+  "u": "https://www.direnc.net/470uf35v",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Elektrolitik kondansatör",
+  "u": "https://www.direnc.net/100uf-35v",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Elektrolitik kondansatör",
+  "u": "https://www.direnc.net/10uf50v",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Seramik kondansatör",
+  "u": "https://www.direnc.net/100nf-63v-seramik",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Seramik kondansatör",
+  "u": "https://www.direnc.net/10nf-63v-seramik",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Ani akım sınırlayıcı",
+  "u": "https://www.direnc.net/20r-11mm-ntc-termistor",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "AC giriş soketi",
+  "u": "https://www.direnc.net/power-giris-sigortali-anahtarli-pano-tip",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Şebeke kablosu",
+  "u": "https://www.direnc.net/power-kablosu--1",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Yıldız toprak noktası",
+  "u": "https://www.direnc.net/6li-bariyer-klemens",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Döner enkoder",
+  "u": "https://www.robotistan.com/rotary-encoder-ec11-1b-18t",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Enkoder düğmesi",
+  "u": "https://www.robotistan.com/kn-a03-potansiyometre-basligi",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "OUT butonu",
+  "u": "https://www.robotistan.com/16mm-plastic-led-anlik-basmali-buton-yesil",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Mikrofon (sesli komut)",
+  "u": "https://www.direnc.net/inmp441-mems-i2s-cok-yonlu-mikrofon-modulu",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Buzzer",
+  "u": "https://www.direnc.net/12mm-aktif-buzzer-5v-12v-devreli",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Fan",
+  "u": "https://www.robotistan.com/sogutma-fani-6015-12v",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Direnç paketi",
+  "u": "https://www.direnc.net/1/4w-metal-film-direnc-paketi-600-adet",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Yalıtım bandı",
+  "u": "https://www.direnc.net/kapton-bant-5mmx30mt",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Güç kablosu",
+  "u": "https://www.robotistan.com/16-awg-1-metre-siyah-ve-kirmizi-silikon-kablo",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Güç kablosu – CH1",
+  "u": "https://www.robotistan.com/12-awg-1-metre-siyah-ve-kirmizi-silikon-kablo",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Sinyal kablosu",
+  "u": "https://www.robotistan.com/cok-damar-montaj-kablosu-24awg-20m-kirmizi",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Sinyal kablosu",
+  "u": "https://www.robotistan.com/cok-damar-montaj-kablosu-24awg-20m-siyah",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Çıkış klemensi – kırmızı",
+  "u": "https://www.direnc.net/banana-jak-kirmizi",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Çıkış klemensi – siyah",
+  "u": "https://www.direnc.net/banana-jak-siyah",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Klemens",
+  "u": "https://www.robotistan.com/kf2edgv-508-2p",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "JST-XH konnektör",
+  "u": "https://www.robotistan.com/jstxh-254mm-duz-2pin-konnektor",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Erkek header",
+  "u": "https://www.robotistan.com/1x40-180-12mm",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Dişi header",
+  "u": "https://www.robotistan.com/10-pin-disi-header",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Kablo yüksüğü",
+  "u": "https://www.direnc.net/izoleli-kablo-yuksugu-kirmizi-50-adet",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Makaron",
+  "u": "https://www.direnc.net/24mm-isi-ile-daralan-makaron",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Makaron",
+  "u": "https://www.direnc.net/32mm-isi-ile-daralan-makaron",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Delikli plaket",
+  "u": "https://www.direnc.net/12x12-delikli-plaket",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Distans",
+  "u": "https://www.direnc.net/5mm-disi-erkek-metal-distans-vida-boyu-6mm-m3",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "Kasa filamenti",
+  "u": "https://www.direnc.net/gri-petg-filament-175mm-1kg",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "M3 × 6 YSB vida",
+  "u": "https://www.voltaj.net/m3x6mm-ysb-vida-din7985-yildiz-silindir-basli-civata-pmu4685",
+  "h": false,
+  "o": true
+ },
+ {
+  "p": "Pirinç insert somun",
+  "u": "https://www.robo90.com/m3x45mm-pirinc-insert-somun-3d-baski-uyumlu",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "M3 × 8 YSB vida",
+  "u": "https://www.voltaj.net/m3x8mm-ysb-vida-din7985-yildiz-silindir-basli-civata-pmu4686",
+  "h": false,
+  "o": true
+ },
+ {
+  "p": "M3 × 12 YSB vida",
+  "u": "https://www.robotistan.com/m3-12mm-ysb-yildiz-silindirik-bas-metrik-vida-10-adet",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "M3 × 20 YSB vida",
+  "u": "https://www.robotistan.com/m3-20mm-ysb-yildiz-silindirik-bas-metrik-vida-10-adet",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "M3 somun",
+  "u": "https://www.voltaj.net/m3-altikose-beyaz-celik-somun-din934-pmu4678",
+  "h": false,
+  "o": true
+ },
+ {
+  "p": "M5 × 25 cıvata",
+  "u": "https://www.robotistan.com/m5-25mm-yildiz-basli-civata",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "M5 somun",
+  "u": "https://www.robotistan.com/m5-somun",
+  "h": true,
+  "o": false
+ },
+ {
+  "p": "M5 pul",
+  "u": "https://www.robotistan.com/m5-pul",
+  "h": true,
+  "o": false
+ }
 ]

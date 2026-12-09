@@ -30,6 +30,7 @@
 | plaka_bara | 1 | 90 × 10 × 5.5 | PETG | Pirinç GND barası için yalıtım + dönmeyi önleyen kenar. |
 | plaka_klemens | 1 | 24 × 83 × 4.5 | PETG | +24 V sultan klemensi (10'luya kısaltılmış). Orta yarık + altta kayar somun kanalı. |
 | plaka_kontrol | 1 | 100 × 100 × 10 | PETG | 08.12: kontrol kartı taşıyıcısı (10×10 cm delikli plaket, 2 kat). Alt yüz tablada, destek yok. 4 köşe boss'una insert. |
+| kablo_tek / kablo_cift / kablo_yapiskan | 6 / 4 / 6 | 24×10×4.6 / 30×10×4.6 / 20×20×4.6 | PETG | 09.12: kablo bağı (≤ 4.8 mm) tutucuları. Tek: bir ızgara boss'una M3×8, döndürülebilir. Çift: iki komşu boss'a 2 × M3×8. Yapışkan: çapraz iki tünel, çift taraflı bant. Hepsi alt yüz tablada, desteksiz. |
 | topuz | 1 | Ø28 × 18 | PETG | 08.12: EC11 D mil (Ø6 / 4.5) topuzu, üst yüz tablada. Önce `topuz_test` (Ø12 × 8) ile mil oturuşunu dene; pay `TOPUZ_PAY` 0.15. |
 | tava | 1 | 250 × 246 × 32 | PETG / ASA | Taban tablada. Skirt/brim kapalı (tabla 256); köşe kalkmasına karşı slicer'da köşelere "mouse ear" disk ekle. |
 | kapak | 1 | 252.4 × 246 × 111.5 | PETG / ASA | Üst yüz tablada, destek gerekmez. |
@@ -129,7 +130,7 @@
 - **Taşıyıcı plaka `plaka_kontrol`:** 100 × 100 × 10 (3 mm kafes + 4 mm kaburga + 7 mm boss). Tava ızgarasında **S3/S5 × R4/R7** noktalarına 4 × **42 mm** metal aralayıcı (S2 klemens plakasına değdiği için S3). Plaka aralayıcılara üstten M3 × 6.
 - **1. kat** pertinaks alt yüzü z 60; kaburga ile pertinaks arası 3 mm (alt lehimler değmez). 6 delik Ø3.2: köşeler (4, 4) / (96, 4) / (4, 96) / (96, 96) + ön ve arka kenar ortası (50, 4) / (50, 96).
 - **2. kat:** 4 köşede **25 mm M3 erkek-dişi** aralayıcı; erkek uç 1. kat deliğinden plakadaki **pirinç insert'e** (köşe boss'ları Ø8.5, insert Ø4.0 × 6). 2. kat z 86.6…88.2, üstünde ≈ 33 mm (kapak kaburgası z 121).
-- **Bölüşüm:** alt kat analog / güç (3 × MCP4725, 2 × LM358, Q1–Q5, CH2 ölçümü RS2 + U6 + U13, modül çıkışları); üst kat dijital (ESP32-S3, AHT10, ön panel konnektörleri, I2C → U5/U7/U8, NTC). Katlar arası 16 hat (2×8 IDC ya da header + 24 AWG): 5V, 3V3, GND ×2, SDA0/SCL0, SDA1/SCL1, ISET2/3, RLY1–3, FAN, BUZZER, RLY_GND.
+- **Bölüşüm:** alt kat analog / güç (3 × MCP4725, 2 × LM358, Q1–Q5, CH2 ölçümü RS2 + U6 + U13, modül çıkışları); üst kat dijital (ESP32-S3, AHT10, ön panel konnektörleri, I2C → U5/U7/U8, NTC). Katlar arası J20 2×10: 5V, 3V3, GND ×3, SDA0/SCL0, SDA1/SCL1, ISET2/3, RLY1–3, FAN, BUZZER, ESTOP_SNS, ALERT2 (acil stop konnektörü, R56, D5 alt katta). Ayrıntı: `belgeler/kontrol_karti_tel_listesi.md`.
 - Montaj: klemens ve MP1584 kablolarını bağla + MP1584'leri ayarla → aralayıcılar → plaka → 1. kat → 25 mm aralayıcılar → 2. kat. Kabloları kartı kaldıracak kadar uzun bırak.
 
 ## Bağlantı elemanları

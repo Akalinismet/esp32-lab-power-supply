@@ -766,6 +766,10 @@ else if (PARCA == "sap_boru_a") translate([GECME_L, 0, BORU_DUZ]) sap_boru_a(); 
 else if (PARCA == "sap_boru_b") translate([0, 0, BORU_DUZ]) rotate([0,0,180]) mirror([1,0,0]) sap_boru_b();
 else if (PARCA == "topuz") topuz();                                                 // üst yüz tablada
 else if (PARCA == "topuz_test") topuz_test();                                       // D mil oturma testi
+else if (PARCA == "kablo_tek") kablo_tek();                                         // 09.12
+else if (PARCA == "kablo_cift") kablo_cift();
+else if (PARCA == "kablo_yapiskan") kablo_yapiskan();
+else if (PARCA == "kablo_set") { for (i = [0:5]) translate([i*27, 0, 0]) kablo_tek(); for (i = [0:3]) translate([i*34, 22, 0]) kablo_cift(); for (i = [0:5]) translate([i*24, 44, 0]) kablo_yapiskan(); }
 else if (PARCA == "ayak") ayak();                                                   // TPU, 4 adet bas
 
 
@@ -869,4 +873,53 @@ module kontrol_kukla_pert() { kk_pert1(); if (KK_KAT2) translate([0, 0, KK_PERT[
 module kk_pert1() translate([KK_X0, KK_Y0, KK_Z]) difference() {
   cube(KK_PERT);
   for (p = KK_PERT_DELIK) translate([p[0], p[1], -e]) cylinder(d = 3.2, h = 5, $fn = 16);
+}
+
+// =====================================================================
+//  KABLO BAĞI TUTUCULARI (09.12.2026) — kablo bağı ≤ 4.8 mm genişlik
+//  kablo_tek     : tek ızgara boss'una M3×8 (döndürülebilir)
+//  kablo_cift    : yan yana iki boss'a 2 × M3×8 (20.32 mm), dönmez
+//  kablo_yapiskan: 20×20, çift taraflı bantla (duvar, panel, SMPS üstü)
+//  Hepsi alt yüz tablada, desteksiz (tünel tavanı 5.4 mm köprü).
+// =====================================================================
+KB_TUNEL = [5.4, 2.4];               // kablo bağı tüneli: en × yükseklik
+KB_TAVAN = 1.4;                      // tünel üstündeki et
+module kb_tunel(L) translate([-L/2, -KB_TUNEL[0]/2, 0]) cube([L, KB_TUNEL[0], KB_TUNEL[1]]);   // X yönünde tünel
+module kb_kemer(L, w = 10) {         // ortası tünelli kemer, X yönünde L uzunluk
+  difference() {
+    translate([-L/2, -w/2, 0]) cube([L, w, KB_TUNEL[1] + KB_TAVAN]);
+    translate([0, 0, -e]) kb_tunel(L + 2);
+  }
+}
+module m3_vidali_delik(t) { translate([0,0,-e]) cylinder(d = M3_GECIS, h = t + 2*e, $fn = 24); }
+module kablo_tek() {
+  t = 3; H = 0.8 + KB_TUNEL[1] + KB_TAVAN;
+  difference() {
+    union() {
+      hull() { cylinder(d = 10, h = t, $fn = 40); translate([14, 0, 0]) cylinder(d = 10, h = t, $fn = 40); }
+      translate([14 - 5, -5, 0]) cube([10, 10, H]);                 // kemer bloğu
+    }
+    translate([14, 0, 0.8]) rotate(90) kb_tunel(12);                // tünel Y yönünde (bağ kabloya dik)
+    m3_vidali_delik(t);
+    translate([0, 0, -e]) cylinder(d = 7.6, h = 1.2, $fn = 40);    // altta boss'a oturma cebi (Ø7 boss)
+  }
+}
+module kablo_cift() {
+  t = 3; a = IZ_ADIM; H = 0.8 + KB_TUNEL[1] + KB_TAVAN;
+  difference() {
+    union() {
+      hull() for (x = [0, a]) translate([x, 0, 0]) cylinder(d = 10, h = t, $fn = 40);
+      translate([a/2 - 4.5, -5, 0]) cube([9, 10, H]);
+    }
+    translate([a/2, 0, 0.8]) rotate(90) kb_tunel(12);              // bağ çubuğa dik → kablo çubuk boyunca yatar
+    for (x = [0, a]) translate([x, 0, 0]) { m3_vidali_delik(t); translate([0, 0, -e]) cylinder(d = 7.6, h = 1.2, $fn = 40); }
+  }
+}
+module kablo_yapiskan() {
+  h = KB_TUNEL[1] + KB_TAVAN + 0.8;
+  difference() {
+    translate([-10, -10, 0]) cube([20, 20, h]);
+    for (r = [0, 90]) rotate(r) translate([0, 0, 0.8]) kb_tunel(24);   // çapraz iki tünel: bağ iki yönden geçer
+    for (i = [-1, 1], j = [-1, 1]) translate([i*10, j*10, -e]) rotate(45) cube([3, 3, 20], center = true);   // köşe pahları
+  }
 }
