@@ -16,17 +16,38 @@ Montaj delikleri Ø3.2 mm. Köşelerde (4,4), (96,4), (4,96), (96,96) mm, kenar 
 
 ---
 
-## 1. Katlar arası bağlantı — J20 (2×10, 2.54 mm)
+## 1. Katlar arası bağlantı — J20A / J20B / J20C (3 × JST-XH 7 pin)
 
-Alt katta (1–2, 14–23), üst katta aynı konumda (1–2, 14–23). İki seçenek var:
+Üç adet 7 pinli JST-XH (2.50 mm adım) konnektör. Her iki katta **aynı konumda ve aynı yönde**:
 
-- 2×10 IDC flat kablo.
-- Alt katta erkek, üst katta uzun bacaklı dişi header. 25 mm aralayıcı için 24 AWG tel köprü daha garantilidir.
+| Konnektör | Konum (sütun, satır) | Not |
+|---|---|---|
+| J20A | sütun 1, satır 13–19 | güç + I2C0 |
+| J20B | sütun 4, satır 13–19 | I2C1 + analog + giriş sinyalleri |
+| J20C | sütun 1, satır 22–28 | sürücü çıkışları |
 
-Tek numaralı pinler sol sütunda, çift numaralı pinler sağ sütunda.
+- Pin 1 önde (küçük satır numarası). Kilit duvarı sağa (sütun +) bakar.
+- Kablo **düz**: 1→1, 2→2 … Her iki uçta XH dişi yuva, ~6 cm.
+- XH adımı 2.50 mm, plaket 2.54 mm. 7 pinde fark 0.24 mm, bacaklar hafif zorlanarak girer. Lehimden önce plakete oturt, bacakları zorlamadan girene kadar konnektörü hafifçe sağa-sola yayarak yerleştir.
 
-| Pin | Hat | ESP pini | Pin | Hat | ESP pini |
-|---|---|---|---|---|---|
+| Konnektör | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| **J20A** | +5V | GND | +3V3 | GND | SDA0 (IO8) | SCL0 (IO9) | GND |
+| **J20B** | SDA1 (IO10) | SCL1 (IO11) | GND | ISET2 (IO39) | ISET3 (IO15) | ALERT2 (IO13 ← U6) | ESTOP_SNS (IO3 ← D5) |
+| **J20C** | RLY1 (IO21) | RLY2 (IO40) | RLY3 (IO41) | FAN_PWM (IO42) | BUZZER (IO47) | GND | boş |
+
+Neden bu dağılım:
+
+- Her konnektörde en az bir GND var. Sinyallerin dönüş yolu kendi kablosunda kalır.
+- I2C hatları GND'ye komşu.
+- ISET PWM hatları (analog filtreye gidiyor) röle sinyallerinden ayrı konnektörde.
+
+**Önceki 2×8 / 2×10 plandan farklar:**
+
+- RLY_GND katlar arasından geçmiyor. Acil stop konnektörü, R56 ve D5 alt katta duruyor; üst kata yalnızca ESTOP_SNS gidiyor.
+- Alt kattaki U6'nın ALERT çıkışı J20B-6 üzerinden geçiyor.
+
+---|---|---|---|---|---|
 | 1 | +5V | 5V (D4 öncesi) | 2 | GND | — |
 | 3 | +3V3 | 3V3 | 4 | GND | — |
 | 5 | SDA0 | IO8 | 6 | SCL0 | IO9 |
@@ -90,20 +111,20 @@ D8 ve D9 (röle bobin diyotları), U23 (PC817) ve R61 (330 Ω) **röle kartında
 **Güç**
 
 1. J_PWR-1 (+12V) → C52+ → U20-8, U22-8 → J_FAN-1.
-2. J_PWR-2 (+5V) → J20-1 ve BZ1+ (BZ1− Q5 kolektörüne gider).
+2. J_PWR-2 (+5V) → J20A-1 ve BZ1+ (BZ1− Q5 kolektörüne gider).
 3. J_PWR-3 (GND) için iki ayrı yol bu pinde birleşir:
    - **Analog GND:** U9, U10, U11 GND; U6 GND; U13 GND; RL; U20-4; U22-4; C41/C42/C41′/C42′; R46; DAC çıkış kondansatörleri; J_CH1/2/3 GND pinleri.
    - **Sürücü GND:** Q4 ve Q5 emiterleri, J_ESTOP-2, C52−.
-4. J20-3 (+3V3, üst kattan gelir) → U9, U10, U11 VCC; U6 VCC; R32/R33 üst uçları; R56 üst ucu.
-5. J20-2, J20-4, J20-18 → analog GND.
+4. J20A-3 (+3V3, üst kattan gelir) → U9, U10, U11 VCC; U6 VCC; R32/R33 üst uçları; R56 üst ucu.
+5. J20A-2, J20A-4, J20A-7, J20B-3, J20C-6 → analog GND.
 
 **I2C**
 
-6. J20-5 SDA0 → U9 SDA, U10 SDA, U6 SDA.
-7. J20-6 SCL0 → U9 SCL, U10 SCL, U6 SCL.
-8. J20-7 SDA1 → U11 SDA ve R32. J20-8 SCL1 → U11 SCL ve R33.
+6. J20A-5 SDA0 → U9 SDA, U10 SDA, U6 SDA.
+7. J20A-6 SCL0 → U9 SCL, U10 SCL, U6 SCL.
+8. J20B-1 SDA1 → U11 SDA ve R32. J20B-2 SCL1 → U11 SCL ve R33.
 9. U10'un A0 köprüsü 1'e (0x61). U9 ve U11'in A0 köprüsü 0'da (0x60), ama bu ikisi ayrı hatlarda.
-10. U6 adres köprüsü: A0 = VS, A1 = GND → 0x41. U6 ALE → J20-17.
+10. U6 adres köprüsü: A0 = VS, A1 = GND → 0x41. U6 ALE → J20B-6.
 
 **DAC çıkışları**
 
@@ -119,7 +140,7 @@ D8 ve D9 (röle bobin diyotları), U23 (PC817) ve R61 (330 Ω) **röle kartında
 
 **CH2 akım sınırı (U20A)**
 
-17. J20-9 ISET2 → R41 → düğüm A (C41 → GND) → R42 → düğüm B (C42 → GND) → R43 → U20-2 (−).
+17. J20B-4 ISET2 → R41 → düğüm A (C41 → GND) → R42 → düğüm B (C42 → GND) → R43 → U20-2 (−).
 18. C43 (10 nF): U20-2 ↔ U20-1.
 19. U20-1 → D6 anot. D6 katot → R44 → J_CH2-2 (CC_FB2).
 
@@ -128,23 +149,23 @@ D8 ve D9 (röle bobin diyotları), U23 (PC817) ve R61 (330 Ω) **röle kartında
 20. J_CH3-3 (RS3+) → R45 → U22-3 (+).
 21. U22-2 (−) → R46 → GND. U22-2 → R47 → U22-1.
 22. U22-1 → R40′ → U20-5 (U20B +).
-23. J20-10 ISET3 → R41′ → C41′ → R42′ → C42′ → R43′ → U20-6 (−).
+23. J20B-5 ISET3 → R41′ → C41′ → R42′ → C42′ → R43′ → U20-6 (−).
 24. C43′: U20-6 ↔ U20-7.
 25. U20-7 → D7 → R44′ → J_CH3-2 (CC_FB3).
 26. U22B kullanılmıyor: U22-5 → GND, U22-6 ↔ U22-7 (gerilim izleyici, salınmasın).
 
 **Sürücüler**
 
-27. J20-11 RLY1 → R50 → Q1 B. R51: B–E. Q1 C → J_RÖLE-1. Q1 E → **RLY_GND**.
-28. J20-12 RLY2 → R52 → Q2 B. R53: B–E. Q2 C → J_RÖLE-2. Q2 E → **RLY_GND**.
-29. J20-13 RLY3 → R54 → Q3 B. R55: B–E. Q3 C → J_RÖLE-3. Q3 E → **RLY_GND**.
+27. J20C-1 RLY1 → R50 → Q1 B. R51: B–E. Q1 C → J_RÖLE-1. Q1 E → **RLY_GND**.
+28. J20C-2 RLY2 → R52 → Q2 B. R53: B–E. Q2 C → J_RÖLE-2. Q2 E → **RLY_GND**.
+29. J20C-3 RLY3 → R54 → Q3 B. R55: B–E. Q3 C → J_RÖLE-3. Q3 E → **RLY_GND**.
 30. RLY_GND hattı: Q1/Q2/Q3 emiterleri, R56 alt ucu, D5 katodu ve J_ESTOP-1. Bu hatta başka hiçbir şey bağlanmaz.
-31. J20-14 FAN_PWM → R57 → Q4 B. R58: B–E. Q4 C → J_FAN-2. D11 katot J_FAN-1'e, anot J_FAN-2'ye.
-32. J20-15 BUZZER → R59 → Q5 B. R60: B–E. Q5 C → BZ1−. D12 BZ1'e ters paralel.
+31. J20C-4 FAN_PWM → R57 → Q4 B. R58: B–E. Q4 C → J_FAN-2. D11 katot J_FAN-1'e, anot J_FAN-2'ye.
+32. J20C-5 BUZZER → R59 → Q5 B. R60: B–E. Q5 C → BZ1−. D12 BZ1'e ters paralel.
 
 **Acil stop algılama**
 
-33. J20-16 ESTOP_SNS → D5 anot. D5 katot → RLY_GND.
+33. J20B-7 ESTOP_SNS → D5 anot. D5 katot → RLY_GND.
 
 Zincirin davranışı:
 
@@ -163,7 +184,7 @@ Zincirin davranışı:
 | Ref | Değer | Konum | Not |
 |---|---|---|---|
 | U0 | ESP32-S3-DevKitC-1 N16R8 | J2 sütun 8, J1 sütun 17, satır 12–33 | 2 × 1×22 dişi header, USB arkaya, altına parça konmaz |
-| D4 | 1N5819 | 21, 12 | +5V (J20-1) → ESP 5V pini (J1-21) |
+| D4 | 1N5819 | 21, 12 | +5V (J20A-1) → ESP 5V pini (J1-21) |
 | C (5V) | 100 µF + 100 nF | 21, 10 | +5V girişi |
 | U12 | AHT10 modülü (0x38) | 31–36, 30–35 | 1 VIN · 2 GND · 3 SCL · 4 SDA |
 | R30, R31 | 4.7 kΩ | 21, 27 | I2C0 pull-up → +3V3 |
@@ -182,39 +203,39 @@ Zincirin davranışı:
 | J_NX | 4 pin | 10–13, 1 | 1 +5V · 2 GND · 3 TX → Nextion RX · 4 RX ← Nextion TX |
 | J_ENC | 5 pin | 22–26, 1 | 1 GND · 2 +3V3 · 3 SW · 4 DT · 5 CLK |
 | J_OUT | 4 pin | 29–32, 1 | 1 SW · 2 GND · 3 LED+ · 4 LED− |
-| J20 | 2×10 | 1–2, 14–23 | alt kata |
+| J20A/B/C | 3 × JST-XH 7p | (1,13–19), (4,13–19), (1,22–28) | alt kata, düz kablo |
 
 ### Üst kat bağlantıları
 
 **Güç**
 
-1. J20-1 (+5V) → C 100 µF/100 nF → J_NX-1 (Nextion, D4 öncesi) → D4 anot. D4 katot → ESP J1-21 (5V).
+1. J20A-1 (+5V) → C 100 µF/100 nF → J_NX-1 (Nextion, D4 öncesi) → D4 anot. D4 katot → ESP J1-21 (5V).
    - D4 sayesinde ESP USB'den programlanırken +5V hattını geri beslemez.
-2. ESP J1-1/J1-2 (3V3) → J20-3 → R30, R31, R12–R14, R10, R11, R20–R22, R23 üst uçları; U12 VIN; J_U5/J_U7/J_U8/J_MIC/J_ENC 3V3 pinleri.
-3. ESP GND (J2-1, J2-21, J2-22, J1-22) → J20-2/4/18 → tüm konnektörlerin GND pinleri; J_MIC-3 (L/R).
+2. ESP J1-1/J1-2 (3V3) → J20A-3 → R30, R31, R12–R14, R10, R11, R20–R22, R23 üst uçları; U12 VIN; J_U5/J_U7/J_U8/J_MIC/J_ENC 3V3 pinleri.
+3. ESP GND (J2-1, J2-21, J2-22, J1-22) → J20A-2/A-4/A-7, J20B-3, J20C-6 → tüm konnektörlerin GND pinleri; J_MIC-3 (L/R).
 
 **I2C0**
 
-4. IO8 (J1-12) SDA0 → R30 → J20-5, U12 SDA, J_U5-3, J_U7-3, J_U8-3.
-5. IO9 (J1-15) SCL0 → R31 → J20-6, U12 SCL, J_U5-4, J_U7-4, J_U8-4.
+4. IO8 (J1-12) SDA0 → R30 → J20A-5, U12 SDA, J_U5-3, J_U7-3, J_U8-3.
+5. IO9 (J1-15) SCL0 → R31 → J20A-6, U12 SCL, J_U5-4, J_U7-4, J_U8-4.
 
 **I2C1**
 
-6. IO10 (J1-16) → J20-7.
-7. IO11 (J1-17) → J20-8. Pull-up'lar alt katta (R32/R33).
+6. IO10 (J1-16) → J20B-1.
+7. IO11 (J1-17) → J20B-2. Pull-up'lar alt katta (R32/R33).
 
 **ALERT hatları**
 
 8. IO12 (J1-18) → R12 → J_U5-5 (ALERT1).
-9. IO13 (J1-19) → R13 → J20-17 (ALERT2).
+9. IO13 (J1-19) → R13 → J20B-6 (ALERT2).
 10. IO14 (J1-20) → R14 → J_U7-5 (ALERT3).
 
 **Alt kata giden diğer hatlar**
 
-11. ISET2 IO39 → J20-9; ISET3 IO15 → J20-10.
-12. RLY1 IO21 → J20-11; RLY2 IO40 → J20-12; RLY3 IO41 → J20-13.
-13. FAN_PWM IO42 → J20-14; BUZZER IO47 → J20-15.
-14. ESTOP_SNS IO3 → J20-16. Yazılımda iç pull-up açılır.
+11. ISET2 IO39 → J20B-4; ISET3 IO15 → J20B-5.
+12. RLY1 IO21 → J20C-1; RLY2 IO40 → J20C-2; RLY3 IO41 → J20C-3.
+13. FAN_PWM IO42 → J20C-4; BUZZER IO47 → J20C-5.
+14. ESTOP_SNS IO3 → J20B-7. Yazılımda iç pull-up açılır.
 
 **NTC**
 
@@ -261,7 +282,7 @@ Zincirin davranışı:
 
 ## 5. Lehim sırası ve test
 
-1. Alt katta önce güç: J_PWR, C52, J20, ardından GND yolları. 12 V / 5 V verip J20-1 ve U20/U22 soket pin 8'i ölç.
+1. Alt katta önce güç: J_PWR, C52, J20, ardından GND yolları. 12 V / 5 V verip J20A-1 ve U20/U22 soket pin 8'i ölç.
 2. Ardından soketler ve modül header'ları (U6, U9–U11), RS2 ve U13 adaptörü, pasifler, Q1–Q5 ve konnektörler.
 3. Üst katta ESP header'ları, D4, pull-up'lar ve konnektörler.
 4. Katları birleştirmeden önce ESP'yi yalnızca USB ile çalıştırıp I2C taraması yap. Beklenen adresler:

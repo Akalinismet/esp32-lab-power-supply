@@ -130,7 +130,7 @@
 - **Taşıyıcı plaka `plaka_kontrol`:** 100 × 100 × 10 (3 mm kafes + 4 mm kaburga + 7 mm boss). Tava ızgarasında **S3/S5 × R4/R7** noktalarına 4 × **42 mm** metal aralayıcı (S2 klemens plakasına değdiği için S3). Plaka aralayıcılara üstten M3 × 6.
 - **1. kat** pertinaks alt yüzü z 60; kaburga ile pertinaks arası 3 mm (alt lehimler değmez). 6 delik Ø3.2: köşeler (4, 4) / (96, 4) / (4, 96) / (96, 96) + ön ve arka kenar ortası (50, 4) / (50, 96).
 - **2. kat:** 4 köşede **25 mm M3 erkek-dişi** aralayıcı; erkek uç 1. kat deliğinden plakadaki **pirinç insert'e** (köşe boss'ları Ø8.5, insert Ø4.0 × 6). 2. kat z 86.6…88.2, üstünde ≈ 33 mm (kapak kaburgası z 121).
-- **Bölüşüm:** alt kat analog / güç (3 × MCP4725, 2 × LM358, Q1–Q5, CH2 ölçümü RS2 + U6 + U13, modül çıkışları); üst kat dijital (ESP32-S3, AHT10, ön panel konnektörleri, I2C → U5/U7/U8, NTC). Katlar arası J20 2×10: 5V, 3V3, GND ×3, SDA0/SCL0, SDA1/SCL1, ISET2/3, RLY1–3, FAN, BUZZER, ESTOP_SNS, ALERT2 (acil stop konnektörü, R56, D5 alt katta). Ayrıntı: `belgeler/kontrol_karti_tel_listesi.md`.
+- **Bölüşüm:** alt kat analog / güç (3 × MCP4725, 2 × LM358, Q1–Q5, CH2 ölçümü RS2 + U6 + U13, modül çıkışları); üst kat dijital (ESP32-S3, AHT10, ön panel konnektörleri, I2C → U5/U7/U8, NTC). Katlar arası 3 × JST-XH 7 pin (J20A/B/C, düz kablo): 5V, 3V3, GND ×5, SDA0/SCL0, SDA1/SCL1, ISET2/3, RLY1–3, FAN, BUZZER, ESTOP_SNS, ALERT2 (acil stop konnektörü, R56, D5 alt katta). Ayrıntı: `belgeler/kontrol_karti_tel_listesi.md`.
 - Montaj: klemens ve MP1584 kablolarını bağla + MP1584'leri ayarla → aralayıcılar → plaka → 1. kat → 25 mm aralayıcılar → 2. kat. Kabloları kartı kaldıracak kadar uzun bırak.
 
 ## Bağlantı elemanları
